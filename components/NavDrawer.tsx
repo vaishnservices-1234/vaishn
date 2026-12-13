@@ -33,14 +33,23 @@ interface CategoryItem {
 }
 
 const categoriesList: CategoryItem[] = [
+  { name: 'New Arrivals', href: '/collections/new-arrivals', art: ['earrings', 'pearl', 'gold'], image: '/Earrings.jpg' },
+  { name: 'Party Wear', href: '/collections/party-wear', art: ['chains', 'american-diamond', 'silver'], image: '/Necklace.jpg' },
+  { name: 'Daily Wear', href: '/collections/daily-wear', art: ['bracelets', 'minimal', 'rose'], image: '/bracelet.jpg' },
+  { name: 'Festive Collection', href: '/collections/festive-collection', art: ['rings', 'kundan', 'gold'], image: '/background image.jpg' },
+  { name: 'Under ₹499', href: '/collections/under-499', art: ['earrings', 'minimal', 'gold'] },
+  { name: 'Under ₹999', href: '/collections/under-999', art: ['rings', 'pearl', 'gold'] },
+  { name: 'Under ₹2,000', href: '/collections/under-2000', art: ['chains', 'kundan', 'gold'] },
+  { name: "Women's", href: '/collections/women', art: ['chains', 'kundan', 'gold'], image: '/Necklace.jpg' },
+  { name: "Men's", href: '/collections/men', art: ['watches', 'oxidised', 'oxidised'], image: '/bracelet.jpg' },
   { name: 'Earrings', href: '/collections/earrings', art: ['earrings', 'kundan', 'gold'], image: '/Earrings.jpg' },
-  { name: 'Necklaces & Chains', href: '/collections/necklaces', art: ['necklaces', 'pearl', 'gold'], image: '/Necklace.jpg' },
-  { name: 'Rings', href: '/collections/rings', art: ['rings', 'american-diamond', 'silver'], image: '/ring.jpg' },
-  { name: 'Bangles & Kadas', href: '/collections/bangles', art: ['bangles', 'kundan', 'gold'], image: '/bracelet.jpg' },
   { name: 'Bracelets', href: '/collections/bracelets', art: ['bracelets', 'pearl', 'gold'], image: '/bracelet.jpg' },
-  { name: 'Jewellery Sets', href: '/collections/jewellery-sets', art: ['sets', 'traditional', 'gold'], image: '/background image.jpg' },
-  { name: 'Mangalsutra', href: '/collections/mangalsutra', art: ['mangalsutra', 'traditional', 'gold'], image: '/Necklace.jpg' },
-  { name: 'All Jewellery', href: '/collections/all-jewellery', art: ['necklaces', 'kundan', 'gold'], image: '/background image.jpg' },
+  { name: 'Rings', href: '/collections/rings', art: ['rings', 'american-diamond', 'silver'], image: '/ring.jpg' },
+  { name: 'Watches', href: '/collections/watches', art: ['watches', 'gold-plated', 'gold'] },
+  { name: 'Chains', href: '/collections/chains', art: ['chains', 'pearl', 'gold'], image: '/Necklace.jpg' },
+  { name: 'Gold Plated', href: '/collections/gold-plated', art: ['earrings', 'gold-plated', 'gold'], image: '/background image.jpg' },
+  { name: 'Others', href: '/collections/others', art: ['others', 'kundan', 'gold'] },
+  { name: 'All Jewellery', href: '/collections/all-jewellery', art: ['chains', 'kundan', 'gold'], image: '/background image.jpg' },
 ];
 
 interface Props {
@@ -57,7 +66,8 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
     openCart,
     openSearch,
     user,
-    login,
+    signIn,
+    signUp,
     logout,
     updateProfile,
     walletBalance,
@@ -69,15 +79,18 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
   const [activeView, setActiveView] = useState<ActiveView>('main');
 
   // Auth form state
+  const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin');
   const [nameInput, setNameInput] = useState('');
-  const [contactInput, setContactInput] = useState('');
-  const [otpInput, setOtpInput] = useState('');
-  const [authStep, setAuthStep] = useState<'input' | 'otp'>('input');
+  const [emailInput, setEmailInput] = useState('');
+  const [phoneInput, setPhoneInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authSubmitting, setAuthSubmitting] = useState(false);
   const [authSuccess, setAuthSuccess] = useState(false);
 
   // Edit profile state
   const [editName, setEditName] = useState(user?.name || '');
-  const [editEmail, setEditEmail] = useState(user?.email || '');
+  const [editPhone, setEditPhone] = useState(user?.phone || '');
   const [editSaved, setEditSaved] = useState(false);
 
   // Order tracking input
@@ -90,7 +103,7 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
 
   const resetView = () => {
     setActiveView('main');
-    setAuthStep('input');
+    setAuthError(null);
     setAuthSuccess(false);
     setSearchStatus(null);
     setVoucherMsg(null);
@@ -101,50 +114,46 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
     onClose();
   };
 
-  const handleSendOtp = (e: React.FormEvent) => {
+  const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactInput.trim()) return;
-    setAuthStep('otp');
-  };
-
-  const handleVerifyOtp = (e: React.FormEvent) => {
-    e.preventDefault();
-    login({
-      name: nameInput.trim() || 'Aryan Pandey',
-      phone: contactInput.trim() || '+91 98765 43210',
-      email: contactInput.includes('@') ? contactInput.trim() : undefined,
-    });
+    setAuthError(null);
+    setAuthSubmitting(true);
+    const res =
+      authMode === 'signin'
+        ? await signIn(emailInput, passwordInput)
+        : await signUp({
+            name: nameInput,
+            email: emailInput,
+            phone: phoneInput,
+            password: passwordInput,
+          });
+    setAuthSubmitting(false);
+    if (!res.ok) {
+      setAuthError(res.error || 'Authentication failed.');
+      return;
+    }
     setAuthSuccess(true);
     setTimeout(() => {
       setActiveView('main');
-      setAuthStep('input');
       setAuthSuccess(false);
-    }, 1200);
+      setPasswordInput('');
+    }, 900);
   };
 
-  const handleQuickLogin = () => {
-    login({
-      name: 'Aryan Pandey',
-      phone: '+91 98765 43210',
-      email: 'aryan@vaishn.in',
-    });
-    setActiveView('main');
-  };
-
-  const handleSaveProfile = (e: React.FormEvent) => {
+  const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateProfile({
+    await updateProfile({
       name: editName.trim() || user?.name,
-      email: editEmail.trim() || user?.email,
+      phone: editPhone.trim() || user?.phone,
     });
     setEditSaved(true);
     setTimeout(() => setEditSaved(false), 2000);
   };
 
-  const handleRedeem = (e: React.FormEvent) => {
+  const handleRedeem = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!voucher.trim()) return;
-    const res = redeemVoucher(voucher);
+    const res = await redeemVoucher(voucher);
     setVoucherMsg({ ok: res.ok, text: res.msg });
     if (res.ok) setVoucher('');
   };
@@ -250,7 +259,7 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="rounded-full bg-[#F4ECE1] px-2.5 py-0.5 text-[11px] font-semibold text-gold-dark">
-                          8 Categories
+                          {categoriesList.length} Categories
                         </span>
                         <ChevronDown
                           size={17}
@@ -491,7 +500,7 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                           <label className="text-xs font-semibold text-charcoal/70">Full Name</label>
                           <input
                             type="text"
-                            value={editName}
+                            value={editName || user.name}
                             onChange={(e) => setEditName(e.target.value)}
                             className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
                           />
@@ -499,25 +508,32 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                         <div>
                           <label className="text-xs font-semibold text-charcoal/70">Mobile Number</label>
                           <input
-                            type="text"
-                            disabled
-                            value={user.phone}
-                            className="mt-1 w-full border border-gold/20 bg-gray-50 rounded-lg px-3 py-2 text-sm text-charcoal/60 outline-none"
+                            type="tel"
+                            value={editPhone || user.phone}
+                            onChange={(e) => setEditPhone(e.target.value)}
+                            className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
                           />
                         </div>
                         <div>
                           <label className="text-xs font-semibold text-charcoal/70">Email Address</label>
                           <input
                             type="email"
-                            value={editEmail}
-                            onChange={(e) => setEditEmail(e.target.value)}
-                            className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
+                            disabled
+                            value={user.email}
+                            className="mt-1 w-full border border-gold/20 bg-gray-50 rounded-lg px-3 py-2 text-sm text-charcoal/60 outline-none"
                           />
                         </div>
 
                         <button type="submit" className="btn-burgundy w-full !py-2.5 text-xs font-semibold mt-2">
                           Update Profile
                         </button>
+                        <Link
+                          href="/account"
+                          onClick={handleClose}
+                          className="block w-full text-center text-xs font-semibold text-burgundy underline underline-offset-4 pt-1"
+                        >
+                          Manage full account &amp; addresses
+                        </Link>
                       </form>
                     </div>
                   ) : authSuccess ? (
@@ -532,98 +548,119 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                         Welcome to VAISHN
                       </p>
                     </div>
-                  ) : authStep === 'otp' ? (
-                    <form onSubmit={handleVerifyOtp} className="space-y-3 pt-2">
-                      <div className="text-center">
-                        <p className="font-display text-2xl font-semibold text-burgundy">
-                          Verify OTP
-                        </p>
-                        <p className="mt-1 text-xs text-charcoal/60">
-                          Enter 4-digit code sent to {contactInput}
-                        </p>
-                      </div>
-
-                      <div>
-                        <input
-                          type="text"
-                          maxLength={6}
-                          value={otpInput}
-                          onChange={(e) => setOtpInput(e.target.value)}
-                          placeholder="e.g. 1234"
-                          autoFocus
-                          className="mt-2 w-full text-center tracking-widest text-lg font-mono border border-gold/40 rounded-lg py-2.5 outline-none focus:border-burgundy"
-                        />
-                      </div>
-
-                      <button type="submit" className="btn-burgundy w-full !py-3 text-xs font-semibold">
-                        Verify & Sign In
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setAuthStep('input')}
-                        className="w-full text-center text-xs text-charcoal/60 hover:underline pt-1"
-                      >
-                        Change number / email
-                      </button>
-                    </form>
                   ) : (
                     <div className="space-y-4">
                       <div className="text-center">
                         <p className="font-display text-2xl font-semibold text-burgundy">
-                          Sign In / Register
+                          {authMode === 'signin' ? 'Sign In' : 'Create Account'}
                         </p>
                         <p className="mt-1 text-xs text-charcoal/60">
                           Access orders, track deliveries, and manage your wishlist.
                         </p>
                       </div>
 
-                      {/* Demo One-Click Login for immediate preview */}
-                      <button
-                        type="button"
-                        onClick={handleQuickLogin}
-                        className="w-full flex items-center justify-center gap-2 rounded-xl bg-gold/15 border border-gold/40 py-2.5 text-xs font-semibold text-gold-dark hover:bg-gold/25 transition"
-                      >
-                        <Sparkles size={14} className="text-gold" />
-                        1-Click Demo Login (as Aryan Pandey)
-                      </button>
-
-                      <div className="relative text-center my-2">
-                        <span className="bg-white px-2 text-[10px] uppercase text-charcoal/40 font-semibold tracking-wider relative z-10">
-                          Or sign in with phone
-                        </span>
-                        <div className="absolute inset-x-0 top-1/2 border-t border-gold/20" />
+                      <div className="flex rounded-xl border border-gold/25 bg-[#FAF6F0] p-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAuthMode('signin');
+                            setAuthError(null);
+                          }}
+                          className={`flex-1 rounded-lg py-2 text-xs font-semibold transition ${
+                            authMode === 'signin' ? 'bg-burgundy text-white shadow-sm' : 'text-charcoal/70'
+                          }`}
+                        >
+                          Sign In
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAuthMode('signup');
+                            setAuthError(null);
+                          }}
+                          className={`flex-1 rounded-lg py-2 text-xs font-semibold transition ${
+                            authMode === 'signup' ? 'bg-burgundy text-white shadow-sm' : 'text-charcoal/70'
+                          }`}
+                        >
+                          Sign Up
+                        </button>
                       </div>
 
-                      <form onSubmit={handleSendOtp} className="space-y-3">
-                        <div>
-                          <label className="text-xs font-semibold text-charcoal/70">Your Name</label>
-                          <input
-                            type="text"
-                            value={nameInput}
-                            onChange={(e) => setNameInput(e.target.value)}
-                            placeholder="e.g. Aryan Pandey"
-                            className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
-                          />
+                      {authError && (
+                        <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                          {authError}
                         </div>
+                      )}
+
+                      <form onSubmit={handleAuthSubmit} className="space-y-3">
+                        {authMode === 'signup' && (
+                          <>
+                            <div>
+                              <label className="text-xs font-semibold text-charcoal/70">Full Name</label>
+                              <input
+                                type="text"
+                                required
+                                minLength={2}
+                                value={nameInput}
+                                onChange={(e) => setNameInput(e.target.value)}
+                                placeholder="Enter your full name"
+                                className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-xs font-semibold text-charcoal/70">Mobile Number</label>
+                              <input
+                                type="tel"
+                                required
+                                value={phoneInput}
+                                onChange={(e) => setPhoneInput(e.target.value)}
+                                placeholder="+91 98765 43210"
+                                className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
+                              />
+                            </div>
+                          </>
+                        )}
                         <div>
-                          <label className="text-xs font-semibold text-charcoal/70">
-                            Mobile Number or Email
-                          </label>
+                          <label className="text-xs font-semibold text-charcoal/70">Email Address</label>
                           <input
+                            type="email"
                             required
-                            value={contactInput}
-                            onChange={(e) => setContactInput(e.target.value)}
-                            placeholder="e.g. 9876543210"
+                            value={emailInput}
+                            onChange={(e) => setEmailInput(e.target.value)}
+                            placeholder="you@example.com"
                             className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
                           />
                         </div>
-                        <button type="submit" className="btn-burgundy w-full !py-3 text-xs font-semibold">
-                          Continue with OTP
+                        <div>
+                          <label className="text-xs font-semibold text-charcoal/70">Password</label>
+                          <input
+                            type="password"
+                            required
+                            minLength={8}
+                            value={passwordInput}
+                            onChange={(e) => setPasswordInput(e.target.value)}
+                            placeholder={authMode === 'signup' ? 'Minimum 8 characters' : 'Enter your password'}
+                            className="mt-1 w-full border border-gold/40 rounded-lg px-3 py-2 text-sm outline-none focus:border-burgundy"
+                          />
+                        </div>
+                        <button
+                          type="submit"
+                          disabled={authSubmitting}
+                          className="btn-burgundy w-full !py-3 text-xs font-semibold disabled:opacity-60"
+                        >
+                          {authSubmitting
+                            ? 'Please wait...'
+                            : authMode === 'signin'
+                            ? 'Sign In'
+                            : 'Create Account'}
                         </button>
-                        <p className="text-center text-[10px] text-charcoal/50 leading-relaxed">
-                          By continuing, you agree to VAISHN Terms of Service & Privacy Policy.
-                        </p>
+                        <Link
+                          href="/auth"
+                          onClick={handleClose}
+                          className="block text-center text-xs font-semibold text-burgundy underline underline-offset-4"
+                        >
+                          Open full-page Sign In
+                        </Link>
                       </form>
                     </div>
                   )}
@@ -658,9 +695,9 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                           </div>
                           <p className="text-[11px] text-charcoal/60">Date: {o.date} · Total: <strong>₹{o.total}</strong></p>
                           <div className="flex items-center justify-between pt-1 border-t border-gold/15">
-                            <span className="text-[10px] text-charcoal/50">AWB: {o.awb}</span>
+                            <span className="text-[10px] text-charcoal/50">{o.awb ? `AWB: ${o.awb}` : 'Awaiting dispatch'}</span>
                             <Link
-                              href="/track"
+                              href={`/track?orderNo=${encodeURIComponent(o.id)}`}
                               onClick={handleClose}
                               className="text-[11px] font-semibold text-burgundy hover:underline inline-flex items-center gap-1"
                             >
@@ -681,11 +718,11 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                       <input
                         value={orderQuery}
                         onChange={(e) => setOrderQuery(e.target.value)}
-                        placeholder="e.g. VSH-784920"
+                        placeholder="e.g. VSH-100001"
                         className="flex-1 border border-gold/40 rounded-lg px-3 py-2 text-xs uppercase outline-none focus:border-burgundy"
                       />
                       <Link
-                        href="/track"
+                        href={orderQuery.trim() ? `/track?orderNo=${encodeURIComponent(orderQuery.trim())}` : '/track'}
                         onClick={handleClose}
                         className="btn-burgundy !py-2 !px-3 text-xs font-semibold"
                       >
@@ -728,7 +765,7 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                       <input
                         value={voucher}
                         onChange={(e) => setVoucher(e.target.value)}
-                        placeholder="Try code: VAISHN500"
+                        placeholder="Enter voucher code"
                         className="min-w-0 flex-1 border border-gold/40 rounded-lg px-3 py-2 text-xs uppercase outline-none focus:border-burgundy"
                       />
                       <button type="submit" className="btn-burgundy !py-2 !px-4 text-xs font-semibold">

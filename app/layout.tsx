@@ -1,15 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { StoreProvider } from '@/lib/store';
-import AnnouncementBar from '@/components/AnnouncementBar';
-import Header from '@/components/Header';
-import BrandBanner from '@/components/BrandBanner';
-import Footer from '@/components/Footer';
-import CartDrawer from '@/components/CartDrawer';
-import SearchOverlay from '@/components/SearchOverlay';
-import Preloader from '@/components/Preloader';
-import ScrollProgress from '@/components/ScrollProgress';
-import MobileBottomNav from '@/components/MobileBottomNav';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -21,7 +11,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'VAISHN — Premium Indian Jewellery',
-  description: 'Premium, elegant and modern Indian jewellery. Kundan, pearl, American diamond and more.',
+  description: 'Premium, skin-friendly, anti-allergic Indian jewellery. Earrings, bracelets, rings, watches, chains & gold-plated curations.',
   icons: { icon: '/logo.jpg' },
   appleWebApp: {
     capable: true,
@@ -45,21 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="antialiased selection:bg-gold selection:text-white">
-        <StoreProvider>
-          <Preloader />
-          <ScrollProgress />
-          {/* Fixed Sticky Top Navigation (Announcement Bar + Header pinned at top of viewport) */}
-          <div className="sticky top-0 z-50 w-full bg-[#FAF6F0]">
-            <AnnouncementBar />
-            <Header />
-          </div>
-          <main className="pb-16 md:pb-0 min-h-[60vh]">{children}</main>
-          <BrandBanner />
-          <Footer />
-          <CartDrawer />
-          <SearchOverlay />
-          <MobileBottomNav />
-        </StoreProvider>
+        {children}
       </body>
     </html>
   );

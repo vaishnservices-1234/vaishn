@@ -112,15 +112,13 @@ export default function Header() {
                         </div>
 
                         <div className="py-2 space-y-1">
-                          <button
-                            onClick={() => {
-                              setAcct(false);
-                              openDrawer();
-                            }}
-                            className="w-full text-left px-2 py-1.5 text-xs font-medium text-charcoal hover:bg-[#FAF6F0] rounded-lg transition"
+                          <Link
+                            href="/account"
+                            onClick={() => setAcct(false)}
+                            className="block w-full text-left px-2 py-1.5 text-xs font-medium text-charcoal hover:bg-[#FAF6F0] rounded-lg transition"
                           >
                             View & Edit Profile
-                          </button>
+                          </Link>
                           <button
                             onClick={() => {
                               setAcct(false);
@@ -152,15 +150,20 @@ export default function Header() {
                         <p className="mb-3.5 mt-1 text-xs text-charcoal/60">
                           Sign in to track orders, save wishlist pieces, and get member perks.
                         </p>
-                        <button
-                          onClick={() => {
-                            setAcct(false);
-                            openDrawer();
-                          }}
-                          className="btn-burgundy mb-2 w-full !py-2.5 text-xs"
+                        <Link
+                          href="/auth"
+                          onClick={() => setAcct(false)}
+                          className="btn-burgundy mb-2 block w-full text-center !py-2.5 text-xs"
                         >
-                          Sign In / Register
-                        </button>
+                          Sign In
+                        </Link>
+                        <Link
+                          href="/auth?mode=signup"
+                          onClick={() => setAcct(false)}
+                          className="btn-outline block w-full text-center !py-2 text-xs"
+                        >
+                          Create Account
+                        </Link>
                       </div>
                     )}
                   </motion.div>

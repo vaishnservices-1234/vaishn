@@ -17,7 +17,6 @@ import {
   Gem,
 } from 'lucide-react';
 import {
-  byId,
   categoryLabel,
   discountPct,
   formatPrice,
@@ -26,6 +25,7 @@ import {
   Tone,
   toneLabel,
 } from '@/lib/data';
+import { useCatalog } from '@/lib/catalog-context';
 import { useStore } from '@/lib/store';
 import ProductImage from './ProductImage';
 import ProductCard from './ProductCard';
@@ -124,6 +124,7 @@ export default function ProductView({
   product: Product;
   related: Product[]
 }) {
+  const { byId } = useCatalog();
   const { add, toggleWish, wishlist, viewed, recent, openCart } = useStore();
   const tones: Tone[] =
     p.tone === 'silver'
@@ -157,20 +158,35 @@ export default function ProductView({
     .filter(Boolean)
     .slice(0, 4) as Product[];
 
-  const checkPin = () => {
+  const [pinChecking, setPinChecking] = useState(false);
+
+  const checkPin = async () => {
     if (!/^[1-9][0-9]{5}$/.test(pin)) {
       return setPinMsg({ ok: false, t: 'Enter a valid 6-digit pincode.' });
     }
-    const d = new Date();
-    d.setDate(d.getDate() + 5);
-    const e = new Date();
-    e.setDate(e.getDate() + 3);
-    const f = (x: Date) =>
-      x.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-    setPinMsg({
-      ok: true,
-      t: `Delivery between ${f(e)} and ${f(d)} · Cash on delivery available`,
-    });
+    setPinChecking(true);
+    try {
+      const weightKg = Math.max(0.1, (p.weightGrams || 100) / 1000);
+      const res = await fetch(`/api/shipping/pincode?pin=${pin}&weight=${weightKg}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok) {
+        setPinMsg({ ok: false, t: data?.error || 'Could not check pincode right now.' });
+      } else if (data.serviceable === false) {
+        setPinMsg({ ok: false, t: 'Sorry, delivery is currently unavailable at this pincode.' });
+      } else if (data.verified === false) {
+        const loc = data.city ? `${data.city}${data.state ? `, ${data.state}` : ''} · ` : '';
+        setPinMsg({ ok: true, t: `${loc}${data.message || 'Delivery timeline will be confirmed at checkout.'}` });
+      } else {
+        const loc = data.city ? `${data.city}${data.state ? `, ${data.state}` : ''} · ` : '';
+        const eta = data.etaDate ? `Est. delivery by ${data.etaDate}` : data.etaDays ? `Est. delivery in ${data.etaDays} days` : 'Serviceable';
+        const cod = data.codAvailable ? 'Cash on delivery available' : 'Prepaid orders only';
+        setPinMsg({ ok: true, t: `${loc}${eta} · ${cod}` });
+      }
+    } catch {
+      setPinMsg({ ok: false, t: 'Could not verify pincode right now. Please try again.' });
+    } finally {
+      setPinChecking(false);
+    }
   };
 
   const addNow = () => {
@@ -188,9 +204,7 @@ export default function ProductView({
         </Link>{' '}
         <span className="mx-1.5">/</span>{' '}
         <Link
-          href={`/collections/${
-            p.category === 'sets' ? 'jewellery-sets' : p.category
-          }`}
+          href={`/collections/${p.category}`}
           className="hover:text-burgundy"
         >
           {categoryLabel[p.category]}
@@ -314,9 +328,10 @@ export default function ProductView({
               />
               <button
                 onClick={checkPin}
-                className="bg-[#24211F] px-6 text-xs font-bold tracking-wider text-white transition hover:bg-burgundy"
+                disabled={pinChecking}
+                className="bg-[#24211F] px-6 text-xs font-bold tracking-wider text-white transition hover:bg-burgundy disabled:opacity-50"
               >
-                CHECK
+                {pinChecking ? '...' : 'CHECK'}
               </button>
             </div>
             {pinMsg && (
