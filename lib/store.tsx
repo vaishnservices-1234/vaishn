@@ -52,6 +52,7 @@ export interface PlacedOrder {
   carrier: string | null;
   address: string;
   paymentMethod: string;
+  canPayNow?: boolean;
 }
 
 export interface Line extends CartItem {

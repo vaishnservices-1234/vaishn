@@ -110,11 +110,11 @@ export async function POST(req: Request) {
       const code = input.couponCode.trim().toUpperCase();
       const { data: cRow } = await supabase
         .from('coupons')
-        .select('code, pct, flat, min_subtotal, active')
+        .select('code, pct, flat, min_subtotal, max_uses, used_count, active')
         .eq('code', code)
         .maybeSingle();
 
-      if (cRow && cRow.active) {
+      if (cRow && cRow.active && (cRow.max_uses === null || cRow.used_count < cRow.max_uses)) {
         coupon = {
           code: cRow.code,
           pct: cRow.pct,
@@ -152,6 +152,19 @@ export async function POST(req: Request) {
     const payable = Math.max(0, totals.total - walletUsed);
     const effectiveMethod: 'razorpay' | 'cod' | 'wallet' =
       payable === 0 ? 'wallet' : input.paymentMethod;
+
+    // 3b. Atomically reserve coupon usage if applied
+    if (coupon && totals.couponDiscount > 0) {
+      const { data: reserved } = await supabase.rpc('increment_coupon_usage', {
+        p_code: coupon.code,
+      });
+      if (!reserved) {
+        return NextResponse.json(
+          { error: 'This coupon has reached its usage limit or is no longer active.' },
+          { status: 409 }
+        );
+      }
+    }
 
     // 4. Insert order row first so we have order_no for wallet_debit ref
     const initialStatus = effectiveMethod === 'cod' ? 'confirmed' : 'pending';

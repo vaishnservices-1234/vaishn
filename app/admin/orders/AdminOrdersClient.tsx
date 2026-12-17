@@ -76,9 +76,52 @@ export default function AdminOrdersClient({ initialOrders }: { initialOrders: Db
         </div>
       </div>
 
-      {/* Table */}
+      {/* Mobile Order Cards + Desktop Table */}
       <div className="rounded-2xl border border-gold/25 bg-white shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Cards */}
+        <div className="md:hidden divide-y divide-gold/15">
+          {filtered.length === 0 ? (
+            <p className="py-12 text-center text-xs text-charcoal/60">No orders match your filters.</p>
+          ) : (
+            filtered.map((o) => (
+              <Link
+                key={o.id}
+                href={`/admin/orders/${o.id}`}
+                className="block p-4 space-y-2 text-xs hover:bg-[#FAF6F0]/40"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono font-bold text-sm text-burgundy">{o.order_no}</span>
+                  <span className="font-bold text-sm text-charcoal">{formatPrice(o.total)}</span>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-charcoal/70">
+                  <span className="font-medium truncate">
+                    {o.customer_name} · {o.customer_phone}
+                  </span>
+                  <span className="shrink-0 text-[11px] text-charcoal/55">
+                    {new Date(o.created_at).toLocaleDateString('en-IN', {
+                      day: 'numeric',
+                      month: 'short',
+                    })}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="rounded-full bg-[#FAF6F0] border border-gold/25 px-2.5 py-0.5 text-[11px] font-semibold">
+                    {formatOrderStatus(o.status)}
+                  </span>
+                  <span className="capitalize text-[11px]">
+                    {o.payment_method} ·{' '}
+                    <strong className={o.payment_status === 'paid' ? 'text-emerald-700' : 'text-amber-800'}>
+                      {o.payment_status}
+                    </strong>
+                  </span>
+                </div>
+              </Link>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-gold/20 bg-[#FAF6F0]/70 text-charcoal/60 uppercase">
               <tr>

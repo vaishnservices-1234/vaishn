@@ -2,13 +2,15 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Check, LogOut, Package, ShieldCheck, User, Wallet } from 'lucide-react';
+import { Check, CreditCard, LogOut, Package, ShieldCheck, User, Wallet } from 'lucide-react';
 import { formatPrice } from '@/lib/data';
 import { useStore } from '@/lib/store';
+import { payForPendingOrder } from '@/lib/razorpay-client';
 
 export default function AccountPage() {
   const router = useRouter();
-  const { user, authLoading, updateProfile, logout, orders, walletBalance } = useStore();
+  const { user, authLoading, updateProfile, logout, orders, walletBalance, refreshAccountData } = useStore();
+  const [payingOrder, setPayingOrder] = useState<string | null>(null);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -201,15 +203,36 @@ export default function AccountPage() {
             </div>
             <div className="space-y-3">
               {orders.slice(0, 3).map((o) => (
-                <Link key={o.id} href={`/track?orderNo=${encodeURIComponent(o.id)}`} className="block rounded-xl border border-gold/20 bg-[#FAF6F0]/60 p-3 text-xs hover:border-burgundy transition">
-                  <div className="flex items-center justify-between font-semibold text-charcoal">
-                    <span>#{o.id}</span>
-                    <span className="text-burgundy">{formatPrice(o.total)}</span>
-                  </div>
-                  <p className="mt-1 text-charcoal/65">
-                    {o.date} · {o.status}
-                  </p>
-                </Link>
+                <div key={o.id} className="rounded-xl border border-gold/20 bg-[#FAF6F0]/60 p-3 text-xs space-y-2">
+                  <Link href={`/track?orderNo=${encodeURIComponent(o.id)}`} className="block hover:text-burgundy">
+                    <div className="flex items-center justify-between font-semibold text-charcoal">
+                      <span>#{o.id}</span>
+                      <span className="text-burgundy">{formatPrice(o.total)}</span>
+                    </div>
+                    <p className="mt-1 text-charcoal/65">
+                      {o.date} · {o.status}
+                    </p>
+                  </Link>
+                  {o.canPayNow && (
+                    <button
+                      type="button"
+                      disabled={payingOrder === o.id}
+                      onClick={() => {
+                        setPayingOrder(o.id);
+                        void payForPendingOrder({
+                          orderNo: o.id,
+                          onSuccess: () => void refreshAccountData(),
+                          onError: (msg) => setErrorMsg(msg),
+                          onFinally: () => setPayingOrder(null),
+                        });
+                      }}
+                      className="btn-burgundy w-full !py-2 !min-h-[36px] text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+                    >
+                      <CreditCard size={13} />
+                      {payingOrder === o.id ? 'Opening Razorpay...' : `Pay Now · ${formatPrice(o.payable)}`}
+                    </button>
+                  )}
+                </div>
               ))}
             </div>
             <Link

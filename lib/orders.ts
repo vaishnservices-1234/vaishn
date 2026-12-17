@@ -111,6 +111,10 @@ export function mapOrderToPlacedOrder(order: DbOrderRow, items: DbOrderItemRow[]
     carrier: order.courier,
     address: `${order.ship_address}, ${order.ship_city}, ${order.ship_state} - ${order.ship_pincode}`,
     paymentMethod: pmLabel,
+    canPayNow:
+      order.payment_method === 'razorpay' &&
+      order.payment_status !== 'paid' &&
+      (order.status === 'pending' || order.status === 'failed'),
   };
 }
 
@@ -282,6 +286,12 @@ export async function cancelPendingOrder(
       p_amount: order.wallet_used,
       p_type: 'refund',
       p_ref: order.order_no,
+    });
+  }
+
+  if (order.coupon_code && order.coupon_discount > 0) {
+    await supabase.rpc('decrement_coupon_usage', {
+      p_code: order.coupon_code,
     });
   }
 

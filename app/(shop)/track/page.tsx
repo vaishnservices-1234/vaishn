@@ -2,15 +2,18 @@
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, Truck, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Search, Truck, CheckCircle2, ShieldCheck, CreditCard } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { formatPrice } from '@/lib/data';
+import { payForPendingOrder } from '@/lib/razorpay-client';
 
 interface TrackResult {
   id: string;
   awb: string | null;
   carrier: string | null;
   status: string;
+  payable?: number;
+  canPayNow?: boolean;
   eta: string | null;
   destination: string;
   items?: { name: string; variant: string | null; qty: number; unitPrice: number }[];
@@ -19,11 +22,13 @@ interface TrackResult {
 
 function TrackOrderInner() {
   const searchParams = useSearchParams();
-  const { user, orders } = useStore();
+  const { user, orders, refreshAccountData } = useStore();
 
   const [query, setQuery] = useState('');
   const [contact, setContact] = useState('');
   const [loading, setLoading] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [payMsg, setPayMsg] = useState<string | null>(null);
   const [result, setResult] = useState<TrackResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -198,6 +203,41 @@ function TrackOrderInner() {
                 <p className="font-semibold text-charcoal mt-0.5">{result.destination}</p>
               </div>
             </div>
+
+            {result.canPayNow && (
+              <div className="rounded-2xl border border-gold/40 bg-[#FFFDF9] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-xs">
+                  <p className="font-bold text-burgundy">Payment Pending</p>
+                  <p className="text-charcoal/70 mt-0.5">
+                    Complete your Razorpay payment of{' '}
+                    <strong>{formatPrice(result.payable ?? 0)}</strong> to confirm &amp; dispatch this order.
+                  </p>
+                  {payMsg && <p className="mt-1 text-red-700 font-medium">{payMsg}</p>}
+                </div>
+                <button
+                  type="button"
+                  disabled={paying}
+                  onClick={() => {
+                    setPaying(true);
+                    setPayMsg(null);
+                    void payForPendingOrder({
+                      orderNo: result.id,
+                      contact,
+                      onSuccess: () => {
+                        if (user) void refreshAccountData();
+                        void fetchTracking(result.id, contact || user?.phone || user?.email || '');
+                      },
+                      onError: (msg) => setPayMsg(msg),
+                      onFinally: () => setPaying(false),
+                    });
+                  }}
+                  className="btn-burgundy shrink-0 !px-5 !py-2.5 text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50"
+                >
+                  <CreditCard size={14} />
+                  {paying ? 'Opening Razorpay...' : `Pay Now · ${formatPrice(result.payable ?? 0)}`}
+                </button>
+              </div>
+            )}
 
             {result.items && result.items.length > 0 && (
               <div className="rounded-2xl border border-gold/15 p-4 text-xs space-y-2">

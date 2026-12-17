@@ -179,7 +179,7 @@ export function SpecialCollections() {
               ) : (
                 <div className="relative z-10 flex h-full flex-col items-center justify-center text-center">
                   <Sparkles size={18} className="mb-2 text-gold-light opacity-85" />
-                  <p className="font-display text-3xl font-semibold leading-none tracking-tight text-white md:text-[32px]">
+                  <p className="font-display text-2xl font-semibold leading-none tracking-tight text-white sm:text-3xl md:text-[32px]">
                     {tile.priceLabel}
                   </p>
                   <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-white/80">{tile.sub}</p>
@@ -372,7 +372,7 @@ export function ShopTheLook() {
                           initial={{ opacity: 0, y: 8, scale: 0.95 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0 }}
-                          className={`absolute z-10 mt-2 flex w-60 gap-3 bg-white p-2.5 shadow-2xl ${h.x < 45 ? '-left-4' : '-right-4'}`}
+                          className={`absolute z-10 mt-2 flex w-56 sm:w-60 gap-2.5 sm:gap-3 bg-white p-2.5 shadow-2xl ${h.x < 45 ? '-left-4' : '-right-4'}`}
                         >
                           <Link href={`/products/${p.slug}`} className="h-20 w-16 shrink-0 overflow-hidden">
                             <ProductImage product={p} />

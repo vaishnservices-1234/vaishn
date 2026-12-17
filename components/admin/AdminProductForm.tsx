@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, GripVertical, Link as LinkIcon, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, GripVertical, Link as LinkIcon, Trash2, Upload } from 'lucide-react';
 import {
   Category,
   categoryLabel,
@@ -600,19 +600,41 @@ export default function AdminProductForm({ initial }: { initial?: Product }) {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={url} alt={`Product ${idx + 1}`} className="h-full w-full object-cover" />
-                    <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-black/45 px-2 py-1 text-[10px] text-white">
+                    <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-black/55 px-2 py-1 text-[10px] text-white">
                       <span className="inline-flex items-center gap-1 cursor-grab">
                         <GripVertical size={12} /> {idx === 0 ? 'Cover' : `#${idx + 1}`}
                       </span>
                       <button
                         type="button"
                         onClick={() => setImages((prev) => prev.filter((_, i) => i !== idx))}
-                        className="hover:text-red-300"
+                        className="p-0.5 hover:text-red-300"
                         aria-label="Remove image"
                       >
-                        <Trash2 size={12} />
+                        <Trash2 size={13} />
                       </button>
                     </div>
+                    {images.length > 1 && (
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/55 px-1.5 py-1 text-white">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => moveImage(idx, idx - 1)}
+                          aria-label="Move image left"
+                          className="rounded p-1 hover:bg-white/20 disabled:opacity-30"
+                        >
+                          <ChevronLeft size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === images.length - 1}
+                          onClick={() => moveImage(idx, idx + 1)}
+                          aria-label="Move image right"
+                          className="rounded p-1 hover:bg-white/20 disabled:opacity-30"
+                        >
+                          <ChevronRight size={14} />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

@@ -34,7 +34,7 @@ export default function Logo({
           className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 object-contain transition-transform group-hover:scale-105 shrink-0"
         />
         {wordmark && (
-          <span className="font-display text-[15px] sm:text-[19px] md:text-[23px] font-semibold tracking-[0.14em] sm:tracking-[0.2em] text-burgundy whitespace-nowrap">
+          <span className="font-brand text-[15px] sm:text-[19px] md:text-[23px] font-semibold tracking-[0.14em] sm:tracking-[0.2em] text-burgundy whitespace-nowrap">
             VAISHN
           </span>
         )}

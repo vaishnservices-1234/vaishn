@@ -208,9 +208,112 @@ export default function AdminProductsClient({ initialProducts }: { initialProduc
         </div>
       </div>
 
-      {/* Table */}
+      {/* Mobile Product Cards + Desktop Table */}
       <div className="rounded-2xl border border-gold/25 bg-white shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Cards */}
+        <div className="md:hidden divide-y divide-gold/15">
+          {pageItems.length === 0 ? (
+            <p className="py-12 text-center text-xs text-charcoal/60">No products match your filters.</p>
+          ) : (
+            pageItems.map((p) => (
+              <div key={p.id} className="p-4 space-y-3 text-xs">
+                <div className="flex gap-3">
+                  <div className="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-ivory-deep border border-gold/15">
+                    <ProductImage product={p} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <Link
+                      href={`/admin/products/${p.id}/edit`}
+                      className="font-semibold text-sm text-charcoal hover:text-burgundy line-clamp-1"
+                    >
+                      {p.name}
+                    </Link>
+                    <p className="text-[11px] text-charcoal/55 mt-0.5">
+                      {categoryLabel[p.category]}
+                      {p.isGoldPlated ? ' · Gold Plated' : ''}
+                    </p>
+                    <div className="mt-1 flex items-baseline gap-2">
+                      <span className="font-bold text-burgundy text-sm">{formatPrice(p.price)}</span>
+                      <span className="text-charcoal/45 line-through">{formatPrice(p.mrp)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex items-center gap-2">
+                    {editingStockId === p.id ? (
+                      <div className="flex items-center gap-1">
+                        <input
+                          type="number"
+                          min={0}
+                          autoFocus
+                          value={stockDraft}
+                          onChange={(e) => setStockDraft(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') void saveStock(p);
+                            if (e.key === 'Escape') setEditingStockId(null);
+                          }}
+                          className="w-16 rounded border border-burgundy px-2 py-1 text-xs outline-none"
+                        />
+                        <button
+                          onClick={() => void saveStock(p)}
+                          className="rounded bg-burgundy p-1.5 text-white"
+                          aria-label="Save stock"
+                        >
+                          <Check size={14} />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          setEditingStockId(p.id);
+                          setStockDraft(String(p.stock));
+                        }}
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold border ${
+                          p.stock === 0
+                            ? 'bg-red-50 text-red-700 border-red-200'
+                            : p.stock <= 5
+                            ? 'bg-amber-50 text-amber-800 border-amber-200'
+                            : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        }`}
+                      >
+                        Stock: {p.stock}
+                      </button>
+                    )}
+
+                    <button
+                      onClick={() => void toggleActive(p)}
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
+                        p.isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-charcoal/10 text-charcoal/60'
+                      }`}
+                    >
+                      {p.isActive ? 'Active' : 'Inactive'}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/admin/products/${p.id}/edit`}
+                      className="rounded-xl border border-gold/30 px-3 py-1.5 text-xs font-semibold text-charcoal hover:border-burgundy hover:text-burgundy inline-flex items-center gap-1"
+                    >
+                      <Pencil size={13} /> Edit
+                    </Link>
+                    <button
+                      onClick={() => void handleDelete(p)}
+                      className="rounded-xl border border-red-200 p-2 text-red-700 hover:bg-red-50"
+                      aria-label={`Delete ${p.name}`}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-gold/20 bg-[#FAF6F0]/70 text-charcoal/60 uppercase">
               <tr>

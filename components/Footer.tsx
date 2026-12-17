@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="space-y-4">
             <div>
               <Link href="/" className="inline-block">
-                <span className="font-display text-2xl md:text-3xl tracking-[0.22em] text-charcoal font-medium">
+                <span className="font-brand text-2xl md:text-3xl tracking-[0.22em] text-charcoal font-medium">
                   VAISHN
                 </span>
                 <p className="font-serif text-xs italic tracking-wider text-charcoal/70 mt-1">

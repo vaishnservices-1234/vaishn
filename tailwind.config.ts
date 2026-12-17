@@ -9,7 +9,12 @@ const config: Config = {
         gold: { DEFAULT: '#B89558', light: '#D8BC85', dark: '#8F6F38' },
         charcoal: '#24211F',
       },
-      fontFamily: { display: ['var(--font-serif)'], sans: ['var(--font-sans)'] },
+      fontFamily: {
+        brand: ['var(--font-brand)'],
+        display: ['var(--font-serif)'],
+        serif: ['var(--font-serif)'],
+        sans: ['var(--font-sans)'],
+      },
     },
   },
   plugins: [],

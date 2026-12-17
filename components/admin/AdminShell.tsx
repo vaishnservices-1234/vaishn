@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Package,
   ShoppingBag,
+  Tag,
   LogOut,
   ExternalLink,
   Menu,
@@ -44,6 +45,7 @@ const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/products', label: 'Products', icon: Package },
   { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
+  { href: '/admin/coupons', label: 'Coupons', icon: Tag },
 ];
 
 export default function AdminShell({ children }: { children: ReactNode }) {
@@ -88,7 +90,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.jpg" alt="VAISHN" className="h-8 w-8 object-contain" style={{ mixBlendMode: 'multiply' }} />
           <div>
-            <span className="font-display text-xl font-semibold tracking-[0.2em] text-burgundy block leading-none">
+            <span className="font-brand text-xl font-semibold tracking-[0.2em] text-burgundy block leading-none">
               VAISHN
             </span>
             <span className="text-[10px] font-semibold uppercase tracking-widest text-gold-dark">
@@ -170,7 +172,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             >
               <Menu size={22} />
             </button>
-            <span className="font-display text-xl font-semibold tracking-[0.18em] text-burgundy">
+            <span className="font-brand text-xl font-semibold tracking-[0.18em] text-burgundy">
               VAISHN ADMIN
             </span>
             <Link href="/" target="_blank" className="text-xs font-semibold text-gold-dark">
@@ -192,7 +194,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       )}
 
       {/* Toasts */}
-      <div className="fixed bottom-4 right-4 z-[80] space-y-2 max-w-sm">
+      <div
+        className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[80] space-y-2 sm:max-w-sm"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
         {toasts.map((t) => (
           <div
             key={t.id}

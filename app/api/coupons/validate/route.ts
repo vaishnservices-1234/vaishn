@@ -16,7 +16,7 @@ export async function GET(req: Request) {
     const supabase = getSupabaseAdmin();
     const { data, error } = await supabase
       .from('coupons')
-      .select('code, pct, flat, min_subtotal, active')
+      .select('code, pct, flat, min_subtotal, max_uses, used_count, active')
       .eq('code', code)
       .maybeSingle();
 
@@ -25,6 +25,9 @@ export async function GET(req: Request) {
     }
     if (!data || !data.active) {
       return NextResponse.json({ valid: false, error: 'Invalid or expired coupon code.' }, { status: 404 });
+    }
+    if (data.max_uses !== null && data.used_count >= data.max_uses) {
+      return NextResponse.json({ valid: false, error: 'This coupon has reached its usage limit.' }, { status: 404 });
     }
 
     const coupon = {

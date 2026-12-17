@@ -73,7 +73,9 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
     walletBalance,
     redeemVoucher,
     orders,
+    refreshAccountData,
   } = useStore();
+  const [payingOrder, setPayingOrder] = useState<string | null>(null);
 
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const [activeView, setActiveView] = useState<ActiveView>('main');
@@ -199,7 +201,7 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                     style={{ mixBlendMode: 'multiply' }}
                     className="h-8 w-8 object-contain"
                   />
-                  <span className="font-display text-[22px] font-semibold tracking-[0.24em] text-burgundy">
+                  <span className="font-brand text-[22px] font-semibold tracking-[0.24em] text-burgundy">
                     VAISHN
                   </span>
                 </Link>
@@ -694,15 +696,39 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                             </span>
                           </div>
                           <p className="text-[11px] text-charcoal/60">Date: {o.date} · Total: <strong>₹{o.total}</strong></p>
-                          <div className="flex items-center justify-between pt-1 border-t border-gold/15">
-                            <span className="text-[10px] text-charcoal/50">{o.awb ? `AWB: ${o.awb}` : 'Awaiting dispatch'}</span>
-                            <Link
-                              href={`/track?orderNo=${encodeURIComponent(o.id)}`}
-                              onClick={handleClose}
-                              className="text-[11px] font-semibold text-burgundy hover:underline inline-flex items-center gap-1"
-                            >
-                              Track Live <ExternalLink size={11} />
-                            </Link>
+                          <div className="flex items-center justify-between gap-2 pt-1 border-t border-gold/15">
+                            <span className="text-[10px] text-charcoal/50 truncate">
+                              {o.awb ? `AWB: ${o.awb}` : 'Awaiting dispatch'}
+                            </span>
+                            <div className="flex items-center gap-2 shrink-0">
+                              {o.canPayNow && (
+                                <button
+                                  type="button"
+                                  disabled={payingOrder === o.id}
+                                  onClick={() => {
+                                    setPayingOrder(o.id);
+                                    void import('@/lib/razorpay-client').then(({ payForPendingOrder }) =>
+                                      payForPendingOrder({
+                                        orderNo: o.id,
+                                        onSuccess: () => void refreshAccountData(),
+                                        onError: (msg) => setSearchStatus(msg),
+                                        onFinally: () => setPayingOrder(null),
+                                      })
+                                    );
+                                  }}
+                                  className="rounded-lg bg-burgundy px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-burgundy-dark disabled:opacity-50"
+                                >
+                                  {payingOrder === o.id ? '...' : `Pay ₹${o.payable}`}
+                                </button>
+                              )}
+                              <Link
+                                href={`/track?orderNo=${encodeURIComponent(o.id)}`}
+                                onClick={handleClose}
+                                className="text-[11px] font-semibold text-burgundy hover:underline inline-flex items-center gap-1"
+                              >
+                                Track Live <ExternalLink size={11} />
+                              </Link>
+                            </div>
                           </div>
                         </div>
                       ))}

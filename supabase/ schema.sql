@@ -63,6 +63,8 @@ create table if not exists public.coupons (
   pct integer check (pct between 1 and 90),
   flat integer check (flat > 0),
   min_subtotal integer not null default 0,
+  max_uses integer check (max_uses is null or max_uses > 0),
+  used_count integer not null default 0 check (used_count >= 0),
   active boolean not null default true,
   check (pct is not null or flat is not null)
 );
@@ -205,16 +207,39 @@ begin
   return v_amount;
 end $$;
 
+create or replace function public.increment_coupon_usage(p_code text)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  update public.coupons
+  set used_count = used_count + 1
+  where code = upper(trim(p_code))
+    and active = true
+    and (max_uses is null or used_count < max_uses);
+  return found;
+end $$;
+
+create or replace function public.decrement_coupon_usage(p_code text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update public.coupons
+  set used_count = greatest(0, used_count - 1)
+  where code = upper(trim(p_code));
+end $$;
+
 revoke all on function public.decrement_stock(uuid, integer) from public, anon, authenticated;
 revoke all on function public.increment_stock(uuid, integer) from public, anon, authenticated;
 revoke all on function public.wallet_debit(uuid, integer, text) from public, anon, authenticated;
 revoke all on function public.wallet_credit(uuid, integer, text, text) from public, anon, authenticated;
 revoke all on function public.redeem_voucher(uuid, text) from public, anon, authenticated;
+revoke all on function public.increment_coupon_usage(text) from public, anon, authenticated;
+revoke all on function public.decrement_coupon_usage(text) from public, anon, authenticated;
 grant execute on function public.decrement_stock(uuid, integer) to service_role;
 grant execute on function public.increment_stock(uuid, integer) to service_role;
 grant execute on function public.wallet_debit(uuid, integer, text) to service_role;
 grant execute on function public.wallet_credit(uuid, integer, text, text) to service_role;
 grant execute on function public.redeem_voucher(uuid, text) to service_role;
+grant execute on function public.increment_coupon_usage(text) to service_role;
+grant execute on function public.decrement_coupon_usage(text) to service_role;
 
 -- ───────── Row Level Security: deny everything to anon/authenticated; server uses service_role ─────────
 alter table public.users enable row level security;

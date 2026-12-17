@@ -69,11 +69,18 @@ export async function GET(req: Request) {
 
     const steps = live && live.steps.length > 0 ? live.steps : eventSteps;
 
+    const canPayNow =
+      order.payment_method === 'razorpay' &&
+      order.payment_status !== 'paid' &&
+      (order.status === 'pending' || order.status === 'failed');
+
     return NextResponse.json({
       id: order.order_no,
       awb: order.awb,
       carrier: live?.courier || order.courier || null,
       status: live?.status || formatOrderStatus(order.status),
+      payable: Number(order.payable),
+      canPayNow,
       eta: live?.eta || null,
       destination: `${order.ship_city}, ${order.ship_state}`,
       items: ((itemsData ?? []) as Partial<DbOrderItemRow>[]).map((i) => ({

@@ -91,34 +91,59 @@ export default async function AdminDashboardPage() {
           {recentOrders.length === 0 ? (
             <p className="py-8 text-center text-sm text-charcoal/60">No orders placed yet.</p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-gold/20 text-charcoal/55 uppercase">
-                    <th className="py-2 pr-3">Order</th>
-                    <th className="py-2 pr-3">Customer</th>
-                    <th className="py-2 pr-3">Total</th>
-                    <th className="py-2 pr-3">Status</th>
-                    <th className="py-2">Payment</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gold/10">
-                  {recentOrders.map((o) => (
-                    <tr key={o.id} className="hover:bg-[#FAF6F0]/50">
-                      <td className="py-2.5 pr-3 font-mono font-semibold text-burgundy">
-                        <Link href={`/admin/orders/${o.id}`} className="hover:underline">
-                          {o.order_no}
-                        </Link>
-                      </td>
-                      <td className="py-2.5 pr-3">{o.customer_name}</td>
-                      <td className="py-2.5 pr-3 font-semibold">{formatPrice(o.total)}</td>
-                      <td className="py-2.5 pr-3">{formatOrderStatus(o.status)}</td>
-                      <td className="py-2.5 capitalize">{o.payment_status}</td>
+            <>
+              {/* Mobile cards */}
+              <div className="md:hidden divide-y divide-gold/15">
+                {recentOrders.map((o) => (
+                  <Link
+                    key={o.id}
+                    href={`/admin/orders/${o.id}`}
+                    className="block py-3 text-xs hover:bg-[#FAF6F0]/50"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-bold text-burgundy">{o.order_no}</span>
+                      <span className="font-bold text-charcoal">{formatPrice(o.total)}</span>
+                    </div>
+                    <div className="mt-1 flex items-center justify-between gap-2 text-charcoal/65">
+                      <span className="truncate">{o.customer_name}</span>
+                      <span className="shrink-0 capitalize">
+                        {formatOrderStatus(o.status)} · {o.payment_status}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              {/* Desktop table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-gold/20 text-charcoal/55 uppercase">
+                      <th className="py-2 pr-3">Order</th>
+                      <th className="py-2 pr-3">Customer</th>
+                      <th className="py-2 pr-3">Total</th>
+                      <th className="py-2 pr-3">Status</th>
+                      <th className="py-2">Payment</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-gold/10">
+                    {recentOrders.map((o) => (
+                      <tr key={o.id} className="hover:bg-[#FAF6F0]/50">
+                        <td className="py-2.5 pr-3 font-mono font-semibold text-burgundy">
+                          <Link href={`/admin/orders/${o.id}`} className="hover:underline">
+                            {o.order_no}
+                          </Link>
+                        </td>
+                        <td className="py-2.5 pr-3">{o.customer_name}</td>
+                        <td className="py-2.5 pr-3 font-semibold">{formatPrice(o.total)}</td>
+                        <td className="py-2.5 pr-3">{formatOrderStatus(o.status)}</td>
+                        <td className="py-2.5 capitalize">{o.payment_status}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
 
