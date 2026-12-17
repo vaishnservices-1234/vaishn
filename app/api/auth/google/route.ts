@@ -11,7 +11,7 @@ function sanitizeNext(raw: string | null): string {
   return raw;
 }
 
-export function getAppOrigin(req: Request): string {
+function getAppOrigin(req: Request): string {
   const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
   if (configured) return configured.replace(/\/$/, '');
   const u = new URL(req.url);
