@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Hero from '@/components/Hero';
 import {
   Benefits,
-  CategoryGrid,
   SpecialCollections,
   StyleStrip,
   PromoBanners,
@@ -25,16 +24,6 @@ export default async function Home() {
     <>
       <Hero />
       <Benefits />
-      <CategoryGrid />
-      <SpecialCollections />
-      <StyleStrip />
-      {best.length > 0 && (
-        <section className="container-x pt-16 md:pt-24">
-          <SectionHead title="Best Sellers" sub="Loved by thousands — our most-gifted pieces." href="/collections/best-sellers" />
-          <ProductCarousel items={best} />
-        </section>
-      )}
-      <PromoBanners />
       {fresh.length > 0 && (
         <section className="container-x pt-16 md:pt-24">
           <SectionHead title="New Arrivals" sub="Just landed from the atelier." href="/collections/new-arrivals" />
@@ -52,6 +41,15 @@ export default async function Home() {
           </div>
         </section>
       )}
+      <SpecialCollections />
+      <StyleStrip />
+      {best.length > 0 && (
+        <section className="container-x pt-16 md:pt-24">
+          <SectionHead title="Best Sellers" sub="Loved by thousands — our most-gifted pieces." href="/collections/best-sellers" />
+          <ProductCarousel items={best} />
+        </section>
+      )}
+      <PromoBanners />
       <ShopTheLook />
     </>
   );
