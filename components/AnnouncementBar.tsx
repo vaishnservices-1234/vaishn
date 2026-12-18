@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const offers = [
@@ -89,12 +89,6 @@ export default function AnnouncementBar() {
         >
           <ChevronRight size={14} />
         </button>
-      </div>
-
-      {/* 2. Hypoallergenic Trust Micro-bar */}
-      <div className="hidden sm:flex h-6 items-center justify-center gap-2 bg-[#2D1217] px-4 text-[10.5px] font-medium tracking-wide text-gold-light/95 border-b border-gold/15">
-        <ShieldCheck size={13} className="text-gold" />
-        <span>100% Skin-Friendly · Anti-Allergic Materials · Nickel & Lead Free</span>
       </div>
     </div>
   );

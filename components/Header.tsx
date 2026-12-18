@@ -6,6 +6,7 @@ import { Heart, Menu, Search, ShoppingBag, User, Sparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import Logo from './Logo';
 import NavDrawer from './NavDrawer';
+import CategoryNavBar from './CategoryNavBar';
 
 function Count({ n }: { n: number }) {
   if (!n) return null;
@@ -196,6 +197,9 @@ export default function Header() {
           </div>
         </div>
       </header>
+
+      {/* Desktop Category Hover Navigation Bar */}
+      <CategoryNavBar />
 
       {/* Slide-out Navigation & Account Drawer */}
       <NavDrawer isOpen={drawerOpen} onClose={closeDrawer} />
