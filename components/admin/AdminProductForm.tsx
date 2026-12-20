@@ -14,6 +14,7 @@ import {
   Product,
   Style,
   styleLabel,
+  subCategoriesByCategory,
   Tone,
   toneLabel,
 } from '@/lib/data';
@@ -81,7 +82,8 @@ export default function AdminProductForm({ initial }: { initial?: Product }) {
   const [slug, setSlug] = useState(initial?.slug ?? '');
   const [slugEdited, setSlugEdited] = useState(Boolean(initial));
   const [sku, setSku] = useState(initial?.sku ?? '');
-  const [category, setCategory] = useState<Category>(initial?.category ?? 'earrings');
+  const [category, setCategory] = useState<Category>(initial?.category ?? 'jewellery');
+  const [subCategory, setSubCategory] = useState<string>(initial?.subCategory ?? 'earrings');
   const [isGoldPlated, setIsGoldPlated] = useState(initial?.isGoldPlated ?? false);
   const [gender, setGender] = useState<Gender>(initial?.gender ?? 'women');
   const [style, setStyle] = useState<Style>(initial?.style ?? 'minimal');
@@ -185,6 +187,7 @@ export default function AdminProductForm({ initial }: { initial?: Product }) {
       slug,
       sku: sku.trim() || null,
       category,
+      subCategory: subCategory || null,
       isGoldPlated,
       gender,
       style,
@@ -242,6 +245,7 @@ export default function AdminProductForm({ initial }: { initial?: Product }) {
     sku: sku || null,
     name: name || 'Sample VAISHN Piece',
     category,
+    subCategory: subCategory || null,
     isGoldPlated,
     style,
     material: material || 'Brass',
@@ -318,7 +322,12 @@ export default function AdminProductForm({ initial }: { initial?: Product }) {
                 <label className="block text-xs font-semibold mb-1">Category *</label>
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as Category)}
+                  onChange={(e) => {
+                    const nextCat = e.target.value as Category;
+                    setCategory(nextCat);
+                    const opts = subCategoriesByCategory[nextCat];
+                    setSubCategory(opts[0]?.slug ?? '');
+                  }}
                   className="w-full rounded-xl border border-gold/30 bg-[#FAF6F0]/60 px-3 py-2 text-sm outline-none focus:border-burgundy"
                 >
                   {Object.entries(categoryLabel).map(([k, v]) => (
@@ -326,6 +335,28 @@ export default function AdminProductForm({ initial }: { initial?: Product }) {
                       {v}
                     </option>
                   ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Subcategory</label>
+                <select
+                  value={subCategory}
+                  onChange={(e) => setSubCategory(e.target.value)}
+                  disabled={subCategoriesByCategory[category].length === 0}
+                  className="w-full rounded-xl border border-gold/30 bg-[#FAF6F0]/60 px-3 py-2 text-sm outline-none focus:border-burgundy disabled:opacity-50"
+                >
+                  {subCategoriesByCategory[category].length === 0 ? (
+                    <option value="">None</option>
+                  ) : (
+                    <>
+                      <option value="">Select subcategory</option>
+                      {subCategoriesByCategory[category].map((s) => (
+                        <option key={s.slug} value={s.slug}>
+                          {s.label}
+                        </option>
+                      ))}
+                    </>
+                  )}
                 </select>
               </div>
               <div>

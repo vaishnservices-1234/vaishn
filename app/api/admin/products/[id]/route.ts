@@ -78,6 +78,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
         slug: d.slug,
         sku: d.sku || null,
         category: d.category,
+        sub_category: d.subCategory || null,
         is_gold_plated: d.isGoldPlated,
         gender: d.gender,
         style: d.style,

@@ -33,23 +33,14 @@ interface CategoryItem {
 }
 
 const categoriesList: CategoryItem[] = [
-  { name: 'New Arrivals', href: '/collections/new-arrivals', art: ['earrings', 'pearl', 'gold'], image: '/Earrings.jpg' },
-  { name: 'Party Wear', href: '/collections/party-wear', art: ['chains', 'american-diamond', 'silver'], image: '/Necklace.jpg' },
-  { name: 'Daily Wear', href: '/collections/daily-wear', art: ['bracelets', 'minimal', 'rose'], image: '/bracelet.jpg' },
-  { name: 'Festive Collection', href: '/collections/festive-collection', art: ['rings', 'kundan', 'gold'], image: '/background image.jpg' },
-  { name: 'Under ₹499', href: '/collections/under-499', art: ['earrings', 'minimal', 'gold'] },
-  { name: 'Under ₹999', href: '/collections/under-999', art: ['rings', 'pearl', 'gold'] },
-  { name: 'Under ₹2,000', href: '/collections/under-2000', art: ['chains', 'kundan', 'gold'] },
-  { name: "Women's", href: '/collections/women', art: ['chains', 'kundan', 'gold'], image: '/Necklace.jpg' },
-  { name: "Men's", href: '/collections/men', art: ['watches', 'oxidised', 'oxidised'], image: '/bracelet.jpg' },
-  { name: 'Earrings', href: '/collections/earrings', art: ['earrings', 'kundan', 'gold'], image: '/Earrings.jpg' },
-  { name: 'Bracelets', href: '/collections/bracelets', art: ['bracelets', 'pearl', 'gold'], image: '/bracelet.jpg' },
-  { name: 'Rings', href: '/collections/rings', art: ['rings', 'american-diamond', 'silver'], image: '/ring.jpg' },
-  { name: 'Watches', href: '/collections/watches', art: ['watches', 'gold-plated', 'gold'] },
-  { name: 'Chains', href: '/collections/chains', art: ['chains', 'pearl', 'gold'], image: '/Necklace.jpg' },
-  { name: 'Gold Plated', href: '/collections/gold-plated', art: ['earrings', 'gold-plated', 'gold'], image: '/background image.jpg' },
-  { name: 'Others', href: '/collections/others', art: ['others', 'kundan', 'gold'] },
-  { name: 'All Jewellery', href: '/collections/all-jewellery', art: ['chains', 'kundan', 'gold'], image: '/background image.jpg' },
+  { name: 'Jewellery', href: '/collections/jewellery', art: ['jewellery', 'kundan', 'gold'], image: '/Necklace.jpg' },
+  { name: 'Clothing', href: '/collections/clothing', art: ['clothing', 'minimal', 'rose'] },
+  { name: 'Footwear', href: '/collections/footwear', art: ['footwear', 'gold-plated', 'gold'] },
+  { name: 'Daily Essentials', href: '/collections/daily-essentials', art: ['daily-essentials', 'minimal', 'gold'] },
+  { name: 'Accessories', href: '/collections/accessories', art: ['accessories', 'gold-plated', 'gold'], image: '/bracelet.jpg' },
+  { name: 'New Arrivals', href: '/collections/new-arrivals', art: ['jewellery', 'pearl', 'gold'], image: '/Earrings.jpg' },
+  { name: 'Best Sellers', href: '/collections/best-sellers', art: ['jewellery', 'kundan', 'gold'], image: '/ring.jpg' },
+  { name: 'All Products', href: '/collections/all-jewellery', art: ['jewellery', 'kundan', 'gold'], image: '/background image.jpg' },
 ];
 
 interface Props {

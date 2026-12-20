@@ -8,7 +8,8 @@ export interface DbProductRow {
   sku: string | null;
   name: string;
   description: string;
-  category: Category;
+  category: string;
+  sub_category?: string | null;
   is_gold_plated: boolean;
   gender: Gender;
   style: Style;
@@ -30,14 +31,41 @@ export interface DbProductRow {
   updated_at?: string;
 }
 
+function normalizeCategory(
+  rawCat: string,
+  rawSub?: string | null
+): { category: Category; subCategory: string | null } {
+  if (
+    rawCat === 'jewellery' ||
+    rawCat === 'clothing' ||
+    rawCat === 'footwear' ||
+    rawCat === 'daily-essentials' ||
+    rawCat === 'accessories'
+  ) {
+    return { category: rawCat, subCategory: rawSub || null };
+  }
+  if (rawCat === 'earrings' || rawCat === 'bracelets' || rawCat === 'rings') {
+    return { category: 'jewellery', subCategory: rawSub || rawCat };
+  }
+  if (rawCat === 'chains') {
+    return { category: 'jewellery', subCategory: rawSub || 'necklaces' };
+  }
+  if (rawCat === 'watches') {
+    return { category: 'accessories', subCategory: rawSub || 'watches' };
+  }
+  return { category: 'daily-essentials', subCategory: rawSub || null };
+}
+
 export function mapDbProduct(row: DbProductRow): Product {
+  const { category, subCategory } = normalizeCategory(row.category, row.sub_category);
   return {
     id: row.id,
     slug: row.slug,
     sku: row.sku,
     name: row.name,
     description: row.description ?? '',
-    category: row.category,
+    category,
+    subCategory,
     isGoldPlated: Boolean(row.is_gold_plated),
     gender: row.gender,
     style: row.style,

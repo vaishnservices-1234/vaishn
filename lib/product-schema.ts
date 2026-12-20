@@ -9,7 +9,8 @@ export const ProductFormSchema = z
       .min(2, 'Slug is required.')
       .regex(/^[a-z0-9-]+$/, 'Slug can only contain lowercase letters, numbers, and hyphens.'),
     sku: z.string().trim().optional().nullable(),
-    category: z.enum(['earrings', 'bracelets', 'rings', 'watches', 'chains', 'others']),
+    category: z.enum(['jewellery', 'clothing', 'footwear', 'daily-essentials', 'accessories']),
+    subCategory: z.string().trim().optional().nullable(),
     isGoldPlated: z.boolean().default(false),
     gender: z.enum(['women', 'men', 'unisex']).default('women'),
     style: z

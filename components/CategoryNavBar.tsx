@@ -3,19 +3,15 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Sparkles,
   Gem,
-  CircleDot,
-  Circle,
+  Shirt,
+  Footprints,
+  Sparkles,
   Watch,
-  Link2,
-  Crown,
-  LayoutGrid,
-  Layers,
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
-import { collections, formatPrice, specialCollectionLinks } from '@/lib/data';
+import { collections, formatPrice, subCategoriesByCategory } from '@/lib/data';
 import { useCatalog } from '@/lib/catalog-context';
 import ProductImage from './ProductImage';
 
@@ -29,115 +25,45 @@ interface NavCategoryItem {
 
 const navCategories: NavCategoryItem[] = [
   {
-    key: 'all-jewellery',
-    label: 'All Jewellery',
-    href: '/collections/all-jewellery',
+    key: 'jewellery',
+    label: 'Jewellery',
+    href: '/collections/jewellery',
+    icon: Gem,
+    links: subCategoriesByCategory.jewellery.map((s) => [s.label, `/collections/${s.slug}`]),
+  },
+  {
+    key: 'clothing',
+    label: 'Clothing',
+    href: '/collections/clothing',
+    icon: Shirt,
+    links: subCategoriesByCategory.clothing.map((s) => [s.label, `/collections/${s.slug}`]),
+  },
+  {
+    key: 'footwear',
+    label: 'Footwear',
+    href: '/collections/footwear',
+    icon: Footprints,
+    links: subCategoriesByCategory.footwear.map((s) => [s.label, `/collections/${s.slug}`]),
+  },
+  {
+    key: 'daily-essentials',
+    label: 'Daily Essentials',
+    href: '/collections/daily-essentials',
     icon: Sparkles,
     links: [
-      ['All Jewellery', '/collections/all-jewellery'],
-      ['New Arrivals', '/collections/new-arrivals'],
-      ['Best Sellers', '/collections/best-sellers'],
-      ["Women's Jewellery", '/collections/women'],
-      ["Men's Jewellery", '/collections/men'],
-      ['Offers (50%+ Off)', '/collections/offers'],
-    ],
-  },
-  {
-    key: 'earrings',
-    label: 'Earrings',
-    href: '/collections/earrings',
-    icon: Gem,
-    links: [
-      ['All Earrings', '/collections/earrings'],
-      ['Gold Plated', '/collections/gold-plated'],
-      ['Party Wear', '/collections/party-wear'],
+      ['All Daily Essentials', '/collections/daily-essentials'],
       ['Daily Wear', '/collections/daily-wear'],
-      ['Festive Collection', '/collections/festive-collection'],
+      ['Under ₹499', '/collections/under-499'],
+      ['Under ₹999', '/collections/under-999'],
+      ['All Products', '/collections/all-jewellery'],
     ],
   },
   {
-    key: 'bracelets',
-    label: 'Bracelets',
-    href: '/collections/bracelets',
-    icon: CircleDot,
-    links: [
-      ['All Bracelets', '/collections/bracelets'],
-      ["Women's", '/collections/women'],
-      ["Men's", '/collections/men'],
-      ['Gold Plated', '/collections/gold-plated'],
-      ['Daily Wear', '/collections/daily-wear'],
-    ],
-  },
-  {
-    key: 'rings',
-    label: 'Rings',
-    href: '/collections/rings',
-    icon: Circle,
-    links: [
-      ['All Rings', '/collections/rings'],
-      ["Women's", '/collections/women'],
-      ["Men's", '/collections/men'],
-      ['Party Wear', '/collections/party-wear'],
-      ['Festive Collection', '/collections/festive-collection'],
-    ],
-  },
-  {
-    key: 'watches',
-    label: 'Watches',
-    href: '/collections/watches',
+    key: 'accessories',
+    label: 'Accessories',
+    href: '/collections/accessories',
     icon: Watch,
-    links: [
-      ['All Watches', '/collections/watches'],
-      ["Women's", '/collections/women'],
-      ["Men's", '/collections/men'],
-      ['Gold Plated', '/collections/gold-plated'],
-      ['Daily Wear', '/collections/daily-wear'],
-    ],
-  },
-  {
-    key: 'chains',
-    label: 'Chains',
-    href: '/collections/chains',
-    icon: Link2,
-    links: [
-      ['All Chains', '/collections/chains'],
-      ["Women's", '/collections/women'],
-      ["Men's", '/collections/men'],
-      ['Gold Plated', '/collections/gold-plated'],
-      ['Party Wear', '/collections/party-wear'],
-    ],
-  },
-  {
-    key: 'gold-plated',
-    label: 'Gold Plated',
-    href: '/collections/gold-plated',
-    icon: Crown,
-    links: [
-      ['All Gold Plated', '/collections/gold-plated'],
-      ['Earrings', '/collections/earrings'],
-      ['Chains', '/collections/chains'],
-      ['Bracelets', '/collections/bracelets'],
-      ['Festive Collection', '/collections/festive-collection'],
-    ],
-  },
-  {
-    key: 'others',
-    label: 'Others',
-    href: '/collections/others',
-    icon: LayoutGrid,
-    links: [
-      ['All Others', '/collections/others'],
-      ['Festive Collection', '/collections/festive-collection'],
-      ['Party Wear', '/collections/party-wear'],
-      ['Offers (50%+ Off)', '/collections/offers'],
-    ],
-  },
-  {
-    key: 'new-arrivals',
-    label: 'Collections',
-    href: '/collections/new-arrivals',
-    icon: Layers,
-    links: specialCollectionLinks,
+    links: subCategoriesByCategory.accessories.map((s) => [s.label, `/collections/${s.slug}`]),
   },
 ];
 
@@ -160,9 +86,9 @@ export default function CategoryNavBar() {
     <nav
       aria-label="Category navigation"
       onMouseLeave={() => setHoveredKey(null)}
-      className="hidden md:block relative border-b border-gold/20 bg-white/95 backdrop-blur-md"
+      className="hidden md:block relative z-30 border-b border-gold/20 bg-white/95 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-6 lg:px-10">
+      <div className="mx-auto flex h-12 max-w-[1200px] items-center justify-center gap-8 lg:gap-14 px-6">
         {navCategories.map((item) => {
           const Icon = item.icon;
           const isActive = hoveredKey === item.key;
@@ -207,8 +133,8 @@ export default function CategoryNavBar() {
             transition={{ duration: 0.16 }}
             className="absolute inset-x-0 top-full z-40 border-b border-gold/30 bg-[#FAF6F0] shadow-xl"
           >
-            <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8 px-8 py-6">
-              {/* Left: Category Details & Quick Links */}
+            <div className="mx-auto grid max-w-[1320px] grid-cols-12 gap-8 px-8 py-6">
+              {/* Left: Category Details & Subcategories */}
               <div className="col-span-4 border-r border-gold/20 pr-6 flex flex-col justify-between">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark">

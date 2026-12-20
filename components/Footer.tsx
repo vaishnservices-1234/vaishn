@@ -55,48 +55,33 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/collections/women" className="hover:text-burgundy transition">
-                  Women&apos;s Jewellery
+                <Link href="/collections/jewellery" className="hover:text-burgundy transition">
+                  Jewellery
                 </Link>
               </li>
               <li>
-                <Link href="/collections/men" className="hover:text-burgundy transition">
-                  Men&apos;s Jewellery
+                <Link href="/collections/clothing" className="hover:text-burgundy transition">
+                  Clothing
                 </Link>
               </li>
               <li>
-                <Link href="/collections/earrings" className="hover:text-burgundy transition">
-                  Earrings
+                <Link href="/collections/footwear" className="hover:text-burgundy transition">
+                  Footwear
                 </Link>
               </li>
               <li>
-                <Link href="/collections/bracelets" className="hover:text-burgundy transition">
-                  Bracelets
+                <Link href="/collections/daily-essentials" className="hover:text-burgundy transition">
+                  Daily Essentials
                 </Link>
               </li>
               <li>
-                <Link href="/collections/rings" className="hover:text-burgundy transition">
-                  Rings
+                <Link href="/collections/accessories" className="hover:text-burgundy transition">
+                  Accessories
                 </Link>
               </li>
               <li>
-                <Link href="/collections/watches" className="hover:text-burgundy transition">
-                  Watches
-                </Link>
-              </li>
-              <li>
-                <Link href="/collections/chains" className="hover:text-burgundy transition">
-                  Chains
-                </Link>
-              </li>
-              <li>
-                <Link href="/collections/gold-plated" className="hover:text-burgundy transition">
-                  Gold Plated
-                </Link>
-              </li>
-              <li>
-                <Link href="/collections/others" className="hover:text-burgundy transition">
-                  Others
+                <Link href="/collections/all-jewellery" className="hover:text-burgundy transition">
+                  All Products
                 </Link>
               </li>
             </ul>

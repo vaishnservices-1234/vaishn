@@ -1,4 +1,4 @@
-export type Category = 'earrings' | 'bracelets' | 'rings' | 'watches' | 'chains' | 'others';
+export type Category = 'jewellery' | 'clothing' | 'footwear' | 'daily-essentials' | 'accessories';
 export type Style = 'kundan' | 'pearl' | 'oxidised' | 'gold-plated' | 'american-diamond' | 'minimal' | 'traditional';
 export type Tone = 'gold' | 'rose' | 'silver' | 'oxidised';
 export type CollectionTag = 'party-wear' | 'daily-wear' | 'festive-collection';
@@ -10,6 +10,7 @@ export interface Product {
   sku?: string | null;
   name: string;
   category: Category;
+  subCategory?: string | null;
   isGoldPlated: boolean;
   style: Style;
   material: string;
@@ -31,13 +32,56 @@ export interface Product {
 }
 
 export const categoryLabel: Record<Category, string> = {
-  earrings: 'Earrings',
-  bracelets: 'Bracelets',
-  rings: 'Rings',
-  watches: 'Watches',
-  chains: 'Chains',
-  others: 'Others',
+  jewellery: 'Jewellery',
+  clothing: 'Clothing',
+  footwear: 'Footwear',
+  'daily-essentials': 'Daily Essentials',
+  accessories: 'Accessories',
 };
+
+export const subCategoriesByCategory: Record<Category, { slug: string; label: string }[]> = {
+  jewellery: [
+    { slug: 'earrings', label: 'Earrings' },
+    { slug: 'necklaces', label: 'Necklaces' },
+    { slug: 'rings', label: 'Rings' },
+    { slug: 'bracelets', label: 'Bracelets' },
+    { slug: 'bangles', label: 'Bangles' },
+    { slug: 'anklets', label: 'Anklets' },
+  ],
+  clothing: [
+    { slug: 'tops', label: 'Tops' },
+    { slug: 't-shirts', label: 'T-Shirts' },
+    { slug: 'shirts', label: 'Shirts' },
+    { slug: 'jeans-and-pants', label: 'Jeans & Pants' },
+    { slug: 'kurtis', label: 'Kurtis' },
+    { slug: 'ethnic-wear', label: 'Ethnic Wear' },
+    { slug: 'night-suits', label: 'Night Suits' },
+    { slug: 'innerwear', label: 'Innerwear' },
+    { slug: 'scarves-and-stoles', label: 'Scarves & Stoles' },
+  ],
+  footwear: [
+    { slug: 'sneakers', label: 'Sneakers' },
+    { slug: 'heels', label: 'Heels' },
+    { slug: 'flats', label: 'Flats' },
+    { slug: 'sandals', label: 'Sandals' },
+    { slug: 'boots', label: 'Boots' },
+    { slug: 'slippers', label: 'Slippers' },
+  ],
+  'daily-essentials': [],
+  accessories: [
+    { slug: 'watches', label: 'Watches' },
+    { slug: 'sunglasses', label: 'Sunglasses' },
+    { slug: 'caps-and-hats', label: 'Caps & Hats' },
+    { slug: 'belts', label: 'Belts' },
+  ],
+};
+
+export const subCategoryLabel: Record<string, string> = Object.values(subCategoriesByCategory)
+  .flat()
+  .reduce<Record<string, string>>((acc, item) => {
+    acc[item.slug] = item.label;
+    return acc;
+  }, {});
 
 export const collectionTagLabel: Record<CollectionTag, string> = {
   'party-wear': 'Party Wear',
@@ -57,8 +101,8 @@ export const styleLabel: Record<Style, string> = {
   oxidised: 'Oxidised',
   'gold-plated': 'Gold Plated',
   'american-diamond': 'American Diamond',
-  minimal: 'Minimal Jewellery',
-  traditional: 'Traditional Jewellery',
+  minimal: 'Minimal',
+  traditional: 'Traditional',
 };
 
 export const toneLabel: Record<Tone, string> = {
@@ -80,10 +124,56 @@ export interface CollectionDef {
 }
 
 const cat = (c: Category) => (p: Product) => p.category === c;
+const sub = (s: string) => (p: Product) => p.subCategory === s;
 const sty = (s: Style) => (p: Product) => p.style === s;
 const col = (c: CollectionTag) => (p: Product) => p.collections.includes(c);
 
+const subCategoryCollections: Record<string, CollectionDef> = Object.entries(subCategoriesByCategory).reduce<
+  Record<string, CollectionDef>
+>((acc, [catKey, items]) => {
+  const parentLabel = categoryLabel[catKey as Category];
+  for (const item of items) {
+    acc[item.slug] = {
+      title: item.label,
+      desc: `Curated ${item.label.toLowerCase()} from the VAISHN ${parentLabel.toLowerCase()} collection.`,
+      filter: sub(item.slug),
+    };
+  }
+  return acc;
+}, {});
+
 export const collections: Record<string, CollectionDef> = {
+  // 5 Main Categories
+  jewellery: {
+    title: 'Jewellery',
+    desc: 'Earrings, necklaces, rings, bracelets, bangles, and anklets crafted for skin-friendly elegance.',
+    filter: cat('jewellery'),
+  },
+  clothing: {
+    title: 'Clothing',
+    desc: 'Tops, t-shirts, shirts, jeans, kurtis, ethnic wear, night suits, innerwear, and scarves.',
+    filter: cat('clothing'),
+  },
+  footwear: {
+    title: 'Footwear',
+    desc: 'Sneakers, heels, flats, sandals, boots, and slippers designed for all-day comfort.',
+    filter: cat('footwear'),
+  },
+  'daily-essentials': {
+    title: 'Daily Essentials',
+    desc: 'Thoughtful everyday essentials curated for effortless routines.',
+    filter: cat('daily-essentials'),
+  },
+  accessories: {
+    title: 'Accessories',
+    desc: 'Watches, sunglasses, caps & hats, and belts to complete every look.',
+    filter: cat('accessories'),
+  },
+
+  // Subcategories
+  ...subCategoryCollections,
+
+  // Special Collections & Edits
   'new-arrivals': {
     title: 'New Arrivals',
     desc: 'Fresh from the atelier — the latest additions to the VAISHN collection.',
@@ -110,73 +200,43 @@ export const collections: Record<string, CollectionDef> = {
     filter: col('festive-collection'),
   },
   'under-499': {
-    title: 'Jewellery Under ₹499',
-    desc: 'Affordable, everyday sparkle under ₹499.',
+    title: 'Under ₹499',
+    desc: 'Affordable everyday picks under ₹499.',
     filter: (p) => p.price <= 499,
   },
   'under-999': {
-    title: 'Jewellery Under ₹999',
+    title: 'Under ₹999',
     desc: 'Handpicked premium designs under ₹999.',
     filter: (p) => p.price <= 999,
   },
   'under-2000': {
-    title: 'Jewellery Under ₹2,000',
+    title: 'Under ₹2,000',
     desc: 'Luxury festive, gift-ready, and signature designs under ₹2,000.',
     filter: (p) => p.price <= 2000,
   },
-  earrings: {
-    title: 'Earrings',
-    desc: 'From statement jhumkas to everyday studs and hoops.',
-    filter: cat('earrings'),
-  },
-  bracelets: {
-    title: 'Bracelets',
-    desc: 'Tennis, charm, kada, and chain bracelets with a secure clasp.',
-    filter: cat('bracelets'),
-  },
-  rings: {
-    title: 'Rings',
-    desc: 'Adjustable and precision-finished rings from delicate solitaires to bold bands.',
-    filter: cat('rings'),
-  },
-  watches: {
-    title: 'Watches',
-    desc: 'Refined timepieces for women and men, finished with jewellery-grade detail.',
-    filter: cat('watches'),
-  },
-  chains: {
-    title: 'Chains',
-    desc: 'Delicate pendants, layered chains, and bold Cuban links.',
-    filter: cat('chains'),
-  },
-  others: {
-    title: 'Others',
-    desc: 'Hair accessories, brooches, anklets, and curated finishing touches.',
-    filter: cat('others'),
-  },
   'gold-plated': {
     title: 'Gold Plated',
-    desc: 'Warm, glowing gold-plated pieces across every category with lasting shine.',
+    desc: 'Warm, glowing gold-plated pieces with lasting shine.',
     filter: (p) => p.isGoldPlated,
   },
   women: {
-    title: "Women's Jewellery",
-    desc: 'Timeless elegance crafted for every occasion — from bridal kundan to everyday minimal.',
+    title: "Women's Collection",
+    desc: 'Timeless elegance crafted for every occasion.',
     filter: (p) => p.gender === 'women' || p.gender === 'unisex',
   },
   men: {
-    title: "Men's Jewellery",
-    desc: 'Bold chains, watches, signet rings, and bracelets crafted for the modern Indian man.',
+    title: "Men's Collection",
+    desc: 'Bold styles crafted for the modern Indian man.',
     filter: (p) => p.gender === 'men' || p.gender === 'unisex',
   },
   'all-jewellery': {
-    title: 'All Jewellery',
-    desc: 'The complete VAISHN collection of premium skin-friendly Indian jewellery.',
+    title: 'All Products',
+    desc: 'The complete VAISHN collection across jewellery, clothing, footwear, daily essentials, and accessories.',
     filter: () => true,
   },
   offers: {
     title: 'Offers',
-    desc: 'Our best deals — 50% off or more on selected jewellery.',
+    desc: 'Our best deals — 50% off or more on selected styles.',
     filter: (p) => discountPct(p) >= 50,
   },
   kundan: {
@@ -200,13 +260,13 @@ export const collections: Record<string, CollectionDef> = {
     filter: sty('american-diamond'),
   },
   minimal: {
-    title: 'Minimal Jewellery',
+    title: 'Minimal Collection',
     desc: 'Understated designs for effortless everyday style.',
     filter: sty('minimal'),
   },
   traditional: {
-    title: 'Traditional Jewellery',
-    desc: 'Temple and heritage designs rooted in Indian craft.',
+    title: 'Traditional Collection',
+    desc: 'Heritage designs rooted in Indian craft.',
     filter: sty('traditional'),
   },
 };
@@ -229,38 +289,17 @@ export const specialCollectionLinks: NavLink[] = [
 ];
 
 export const shopByCategoryLinks: NavLink[] = [
-  ['Earrings', '/collections/earrings'],
-  ['Bracelets', '/collections/bracelets'],
-  ['Rings', '/collections/rings'],
-  ['Watches', '/collections/watches'],
-  ['Chains', '/collections/chains'],
-  ['Gold Plated', '/collections/gold-plated'],
-  ['Others', '/collections/others'],
+  ['Jewellery', '/collections/jewellery'],
+  ['Clothing', '/collections/clothing'],
+  ['Footwear', '/collections/footwear'],
+  ['Daily Essentials', '/collections/daily-essentials'],
+  ['Accessories', '/collections/accessories'],
 ];
 
 export const nav: NavItem[] = [
-  {
-    label: 'Special Collections',
-    href: '/collections/new-arrivals',
-    mega: {
-      cols: [
-        { title: 'Special Collections', links: specialCollectionLinks },
-        { title: 'Edits', links: [['Best Sellers', '/collections/best-sellers'], ['Offers (50%+ Off)', '/collections/offers']] },
-      ],
-    },
-  },
-  {
-    label: 'Shop by Category',
-    href: '/collections/all-jewellery',
-    mega: {
-      cols: [
-        { title: 'Categories', links: shopByCategoryLinks },
-        { title: 'For Everyone', links: [["Women's", '/collections/women'], ["Men's", '/collections/men'], ['All Jewellery', '/collections/all-jewellery']] },
-      ],
-    },
-  },
-  { label: "Women's", href: '/collections/women' },
-  { label: "Men's", href: '/collections/men' },
-  { label: 'All Jewellery', href: '/collections/all-jewellery' },
-  { label: 'Offers', href: '/collections/offers' },
+  { label: 'Jewellery', href: '/collections/jewellery' },
+  { label: 'Clothing', href: '/collections/clothing' },
+  { label: 'Footwear', href: '/collections/footwear' },
+  { label: 'Daily Essentials', href: '/collections/daily-essentials' },
+  { label: 'Accessories', href: '/collections/accessories' },
 ];

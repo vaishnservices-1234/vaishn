@@ -58,14 +58,12 @@ export function Benefits() {
   );
 }
 
-const cats: { slug: string; label: string; art: [Category, Style, Tone]; bg: string; image?: string }[] = [
-  { slug: 'earrings', label: 'Earrings', art: ['earrings', 'kundan', 'gold'], bg: '#EADCCB', image: '/Earrings.jpg' },
-  { slug: 'bracelets', label: 'Bracelets', art: ['bracelets', 'pearl', 'gold'], bg: '#F0E4D4', image: '/bracelet.jpg' },
-  { slug: 'rings', label: 'Rings', art: ['rings', 'american-diamond', 'silver'], bg: '#E8D9C6', image: '/ring.jpg' },
-  { slug: 'watches', label: 'Watches', art: ['watches', 'gold-plated', 'gold'], bg: '#F0E4D4' },
-  { slug: 'chains', label: 'Chains', art: ['chains', 'pearl', 'gold'], bg: '#EADCCB', image: '/Necklace.jpg' },
-  { slug: 'gold-plated', label: 'Gold Plated', art: ['earrings', 'gold-plated', 'gold'], bg: '#E8D9C6', image: '/background image.jpg' },
-  { slug: 'others', label: 'Others', art: ['others', 'kundan', 'gold'], bg: '#F0E4D4' },
+const cats: { slug: string; label: string; art: [string, Style, Tone]; bg: string; image?: string }[] = [
+  { slug: 'jewellery', label: 'Jewellery', art: ['earrings', 'kundan', 'gold'], bg: '#EADCCB', image: '/Necklace.jpg' },
+  { slug: 'clothing', label: 'Clothing', art: ['clothing', 'minimal', 'rose'], bg: '#F0E4D4' },
+  { slug: 'footwear', label: 'Footwear', art: ['footwear', 'gold-plated', 'gold'], bg: '#E8D9C6' },
+  { slug: 'daily-essentials', label: 'Daily Essentials', art: ['daily-essentials', 'minimal', 'gold'], bg: '#F0E4D4' },
+  { slug: 'accessories', label: 'Accessories', art: ['watches', 'gold-plated', 'gold'], bg: '#EADCCB', image: '/bracelet.jpg' },
 ];
 
 const audienceSections = [
@@ -141,11 +139,11 @@ export function CategoryGrid() {
 }
 
 const specialTiles: (
-  | { kind: 'art'; slug: string; label: string; sub: string; bg: string; art: [Category, Style, Tone] }
+  | { kind: 'art'; slug: string; label: string; sub: string; bg: string; art: [string, Style, Tone] }
   | { kind: 'price'; slug: string; priceLabel: string; sub: string; bg: string }
 )[] = [
   { kind: 'art', slug: 'new-arrivals', label: 'New Arrivals', sub: 'Fresh from the atelier', bg: 'linear-gradient(155deg,#3E1624,#6E2B3E)', art: ['earrings', 'pearl', 'gold'] },
-  { kind: 'art', slug: 'party-wear', label: 'Party Wear', sub: 'Made to sparkle', bg: 'linear-gradient(155deg,#24211F,#4A3B31)', art: ['chains', 'american-diamond', 'silver'] },
+  { kind: 'art', slug: 'party-wear', label: 'Party Wear', sub: 'Made to sparkle', bg: 'linear-gradient(155deg,#24211F,#4A3B31)', art: ['necklaces', 'american-diamond', 'silver'] },
   { kind: 'art', slug: 'daily-wear', label: 'Daily Wear', sub: 'Featherlight comfort', bg: 'linear-gradient(155deg,#7A5D2E,#B89558)', art: ['bracelets', 'minimal', 'rose'] },
   { kind: 'art', slug: 'festive-collection', label: 'Festive Collection', sub: 'Celebrate in heritage', bg: 'linear-gradient(155deg,#5A2536,#8C3F56)', art: ['rings', 'kundan', 'gold'] },
   { kind: 'price', slug: 'under-499', priceLabel: 'Under ₹499', sub: 'Everyday essentials', bg: 'linear-gradient(155deg,#5A2536,#3E1624)' },
@@ -196,14 +194,14 @@ export function SpecialCollections() {
   );
 }
 
-const styles: { slug: Style; art: [Category, Tone] }[] = [
-  { slug: 'kundan', art: ['chains', 'gold'] },
+const styles: { slug: Style; art: [string, Tone] }[] = [
+  { slug: 'kundan', art: ['necklaces', 'gold'] },
   { slug: 'pearl', art: ['earrings', 'gold'] },
   { slug: 'oxidised', art: ['bracelets', 'oxidised'] },
   { slug: 'gold-plated', art: ['bracelets', 'gold'] },
   { slug: 'american-diamond', art: ['rings', 'silver'] },
-  { slug: 'minimal', art: ['chains', 'rose'] },
-  { slug: 'traditional', art: ['others', 'gold'] },
+  { slug: 'minimal', art: ['necklaces', 'rose'] },
+  { slug: 'traditional', art: ['daily-essentials', 'gold'] },
 ];
 
 export function StyleStrip() {
@@ -231,9 +229,9 @@ export function StyleStrip() {
 }
 
 const promos = [
-  { t: 'Party Wear', sub: 'Made to sparkle', href: '/collections/party-wear', bg: 'linear-gradient(160deg,#24211F,#4A3B31)', art: ['bracelets', 'american-diamond', 'silver'] as [Category, Style, Tone] },
-  { t: 'Daily Wear', sub: 'Effortless skin-friendly grace', href: '/collections/daily-wear', bg: 'linear-gradient(160deg,#3E1624,#7A3348)', art: ['chains', 'minimal', 'gold'] as [Category, Style, Tone] },
-  { t: 'Festive Collection', sub: 'Celebrate in heritage gold', href: '/collections/festive-collection', bg: 'linear-gradient(160deg,#8F6F38,#D8BC85)', art: ['earrings', 'kundan', 'gold'] as [Category, Style, Tone] },
+  { t: 'Party Wear', sub: 'Made to sparkle', href: '/collections/party-wear', bg: 'linear-gradient(160deg,#24211F,#4A3B31)', art: ['bracelets', 'american-diamond', 'silver'] as [string, Style, Tone] },
+  { t: 'Daily Wear', sub: 'Effortless skin-friendly grace', href: '/collections/daily-wear', bg: 'linear-gradient(160deg,#3E1624,#7A3348)', art: ['necklaces', 'minimal', 'gold'] as [string, Style, Tone] },
+  { t: 'Festive Collection', sub: 'Celebrate in heritage gold', href: '/collections/festive-collection', bg: 'linear-gradient(160deg,#8F6F38,#D8BC85)', art: ['earrings', 'kundan', 'gold'] as [string, Style, Tone] },
 ];
 
 export function PromoBanners() {
@@ -260,11 +258,12 @@ export function PromoBanners() {
   );
 }
 
-function pickLookProduct(products: Product[], category: Category, collection: 'festive-collection' | 'party-wear'): Product | undefined {
+function pickLookProduct(products: Product[], subCategory: string, collection: 'festive-collection' | 'party-wear'): Product | undefined {
   return (
-    products.find((p) => p.category === category && p.collections.includes(collection) && p.stock > 0) ??
-    products.find((p) => p.category === category && p.stock > 0) ??
-    products.find((p) => p.category === category)
+    products.find((p) => p.subCategory === subCategory && p.collections.includes(collection) && p.stock > 0) ??
+    products.find((p) => p.subCategory === subCategory && p.stock > 0) ??
+    products.find((p) => p.category === 'jewellery' && p.collections.includes(collection)) ??
+    products.find((p) => p.category === 'jewellery')
   );
 }
 
@@ -273,9 +272,9 @@ export function ShopTheLook() {
   const { add } = useStore();
   const [active, setActive] = useState<string | null>(null);
 
-  const bridalChain = pickLookProduct(products, 'chains', 'festive-collection');
+  const bridalChain = pickLookProduct(products, 'necklaces', 'festive-collection');
   const bridalEarring = pickLookProduct(products, 'earrings', 'festive-collection');
-  const partyChain = pickLookProduct(products, 'chains', 'party-wear');
+  const partyChain = pickLookProduct(products, 'necklaces', 'party-wear');
   const partyEarring = pickLookProduct(products, 'earrings', 'party-wear');
 
   const looks = [

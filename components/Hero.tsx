@@ -25,8 +25,8 @@ const slides: Slide[] = [
     eyebrow: 'The Festive Edit',
     title: 'Heirloom Elegance, Made for Today',
     text: 'Handcrafted kundan and temple gold finishes for the celebrations that matter most.',
-    cta: 'Shop Chains',
-    href: '/collections/chains',
+    cta: 'Shop Jewellery',
+    href: '/collections/jewellery',
     image: '/Necklace.jpg',
   },
   {

@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
-import { categoryLabel, collectionTagLabel, formatPrice, styleLabel } from '@/lib/data';
+import { categoryLabel, collectionTagLabel, formatPrice, styleLabel, subCategoryLabel } from '@/lib/data';
 import { useCatalog } from '@/lib/catalog-context';
 import { useStore } from '@/lib/store';
 import ProductImage from './ProductImage';
 
-const trending = ['Kundan', 'Pearl', 'Earrings', 'Watches', 'Chains', "Men's", 'Gold Plated'];
+const trending = ['Jewellery', 'Clothing', 'Footwear', 'Accessories', 'Earrings', 'Watches', 'Daily Essentials'];
 
 export default function SearchOverlay() {
   const { products } = useCatalog();
@@ -32,7 +32,7 @@ export default function SearchOverlay() {
     if (!t.length) return [];
     return products
       .filter((p) => {
-        const hay = `${p.name} ${categoryLabel[p.category]} ${styleLabel[p.style]} ${p.material} ${p.colour} ${p.gender} ${p.isGoldPlated ? 'gold plated' : ''} ${p.collections.map((c) => collectionTagLabel[c] ?? c).join(' ')}`.toLowerCase();
+        const hay = `${p.name} ${categoryLabel[p.category]} ${p.subCategory ? subCategoryLabel[p.subCategory] ?? p.subCategory : ''} ${styleLabel[p.style]} ${p.material} ${p.colour} ${p.gender} ${p.isGoldPlated ? 'gold plated' : ''} ${p.collections.map((c) => collectionTagLabel[c] ?? c).join(' ')}`.toLowerCase();
         return t.every((w) => hay.includes(w) || hay.includes(w.replace(/s$/, '').replace(/'$/, '')));
       })
       .slice(0, 8);

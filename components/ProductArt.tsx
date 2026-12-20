@@ -30,6 +30,7 @@ const pts = (p: P, n: number) => Array.from({ length: n + 1 }, (_, i) => bez(p, 
 
 interface Props {
   category: Category | string;
+  subCategory?: string | null;
   style: Style;
   tone: Tone;
   view?: number;
@@ -37,7 +38,7 @@ interface Props {
   className?: string;
 }
 
-export default function ProductArt({ category, style, tone, view = 0, bare, className = '' }: Props) {
+export default function ProductArt({ category, subCategory, style, tone, view = 0, bare, className = '' }: Props) {
   const id = useId().replace(/:/g, '');
   const m = `url(#m${id})`;
   const pearlFill = `url(#p${id})`;
@@ -243,15 +244,40 @@ export default function ProductArt({ category, style, tone, view = 0, bare, clas
     </g>
   );
 
+  const clothing = () => (
+    <g>
+      <path d="M72 48 L42 74 L58 106 L74 96 L74 202 L126 202 L126 96 L142 106 L158 74 L128 48 C118 62 82 62 72 48 Z" fill={m} stroke={md} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M84 52 C92 66 108 66 116 52" fill="none" stroke="#FAF6F0" strokeWidth="2" opacity=".7" />
+    </g>
+  );
+
+  const footwear = () => (
+    <g>
+      <path d="M46 156 C46 130 68 96 86 92 L112 128 C134 134 156 142 162 158 L162 172 L46 172 Z" fill={m} stroke={md} strokeWidth="2" strokeLinejoin="round" />
+      <rect x="44" y="172" width="120" height="12" rx="4" fill="#FAF6F0" stroke={md} strokeWidth="1.5" />
+      <line x1="95" y1="112" x2="108" y2="106" stroke="#FAF6F0" strokeWidth="2" />
+      <line x1="104" y1="124" x2="118" y2="118" stroke="#FAF6F0" strokeWidth="2" />
+    </g>
+  );
+
   const drawMap: Record<string, () => JSX.Element> = {
     earrings,
     bracelets,
+    bangles: bracelets,
     rings,
     watches,
     chains,
+    necklaces: chains,
+    anklets: bracelets,
+    jewellery: chains,
+    clothing,
+    footwear,
+    'daily-essentials': others,
+    accessories: watches,
     others,
   };
-  const art = (drawMap[category] ?? others)();
+  const key = (subCategory && drawMap[subCategory] ? subCategory : category);
+  const art = (drawMap[key] ?? others)();
 
   const tf =
     [
