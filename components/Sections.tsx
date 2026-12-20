@@ -85,7 +85,7 @@ const quickSubChips: [string, string][] = [
 
 export function CategoryShowcase() {
   return (
-    <section className="container-x pt-8 pb-2 sm:pt-12 md:pt-16">
+    <section className="md:hidden container-x pt-8 pb-2 sm:pt-12">
       <div className="mb-5 flex items-end justify-between gap-4 md:mb-8">
         <div>
           <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">
@@ -318,7 +318,7 @@ const styles: { slug: Style; art: [string, Tone] }[] = [
 
 export function StyleStrip() {
   return (
-    <section className="container-x pt-16 md:pt-24">
+    <section className="hidden md:block container-x pt-16 md:pt-24">
       <SectionHead title="Shop by Style" />
       <div className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 pb-2 md:mx-0 md:justify-between md:gap-4 md:px-0">
         {styles.map((s, i) => (

@@ -26,7 +26,6 @@ export default async function Home() {
       <Hero />
       <Benefits />
       <CategoryShowcase />
-      <StyleStrip />
       {fresh.length > 0 && (
         <section className="container-x pt-16 md:pt-24">
           <SectionHead title="New Arrivals" sub="Just landed from the atelier." href="/collections/new-arrivals" />
@@ -44,6 +43,7 @@ export default async function Home() {
           </div>
         </section>
       )}
+      <StyleStrip />
       <SpecialCollections />
       {best.length > 0 && (
         <section className="container-x pt-16 md:pt-24">
