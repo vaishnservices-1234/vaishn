@@ -26,7 +26,7 @@ export default function Logo({
       <div className="flex items-center gap-1 sm:gap-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo.jpg"
+          src="/logo.svg"
           alt="VAISHN"
           width={size}
           height={size}

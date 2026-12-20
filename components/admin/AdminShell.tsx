@@ -88,7 +88,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       <div className="flex items-center justify-between border-b border-gold/20 px-5 py-5">
         <Link href="/admin" className="flex items-center gap-2.5" onClick={() => setDrawerOpen(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.jpg" alt="VAISHN" className="h-8 w-8 object-contain" style={{ mixBlendMode: 'multiply' }} />
+          <img src="/logo.svg" alt="VAISHN" className="h-8 w-8 object-contain" style={{ mixBlendMode: 'multiply' }} />
           <div>
             <span className="font-brand text-xl font-semibold tracking-[0.2em] text-burgundy block leading-none">
               VAISHN

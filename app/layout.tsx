@@ -12,7 +12,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'VAISHN — Premium Indian Jewellery',
   description: 'Premium, skin-friendly, anti-allergic Indian jewellery. Earrings, bracelets, rings, watches, chains & gold-plated curations.',
-  icons: { icon: '/logo.jpg' },
+  icons: { icon: '/logo.svg' },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',

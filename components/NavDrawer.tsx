@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import ProductArt from './ProductArt';
-import type { Category, Style, Tone } from '@/lib/data';
+import { Category, Style, subCategoriesByCategory, Tone } from '@/lib/data';
 
 interface CategoryItem {
   name: string;
@@ -185,7 +185,7 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/logo.jpg"
+                    src="/logo.svg"
                     alt="VAISHN"
                     width={34}
                     height={34}
@@ -272,37 +272,66 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                           transition={{ duration: 0.2 }}
                           className="overflow-hidden border-t border-gold/15 bg-[#FAF6F0]/60 px-3 py-2.5"
                         >
-                          <div className="grid grid-cols-2 gap-2">
-                            {categoriesList.map((c) => (
-                              <Link
-                                key={c.name}
-                                href={c.href}
-                                onClick={handleClose}
-                                className="group flex items-center gap-2 rounded-xl border border-gold/15 bg-white p-2 transition hover:border-burgundy hover:shadow-sm"
-                              >
-                                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-md bg-ivory-deep">
-                                  {c.image ? (
-                                    /* eslint-disable-next-line @next/next/no-img-element */
-                                    <img
-                                      src={c.image}
-                                      alt={c.name}
-                                      className="h-full w-full object-cover"
-                                    />
-                                  ) : (
-                                    <ProductArt
-                                      category={c.art[0]}
-                                      style={c.art[1]}
-                                      tone={c.art[2]}
-                                      bare
-                                      className="h-full w-full"
-                                    />
-                                  )}
+                          <div className="space-y-2">
+                            <div className="grid grid-cols-2 gap-2">
+                              {categoriesList.map((c) => (
+                                <Link
+                                  key={c.name}
+                                  href={c.href}
+                                  onClick={handleClose}
+                                  className="group flex items-center gap-2 rounded-xl border border-gold/15 bg-white p-2 transition hover:border-burgundy hover:shadow-sm"
+                                >
+                                  <div className="h-8 w-8 shrink-0 overflow-hidden rounded-md bg-ivory-deep">
+                                    {c.image ? (
+                                      /* eslint-disable-next-line @next/next/no-img-element */
+                                      <img
+                                        src={c.image}
+                                        alt={c.name}
+                                        className="h-full w-full object-cover"
+                                      />
+                                    ) : (
+                                      <ProductArt
+                                        category={c.art[0]}
+                                        style={c.art[1]}
+                                        tone={c.art[2]}
+                                        bare
+                                        className="h-full w-full"
+                                      />
+                                    )}
+                                  </div>
+                                  <span className="line-clamp-1 text-[11px] font-medium text-charcoal group-hover:text-burgundy">
+                                    {c.name}
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
+
+                            {/* Mobile Subcategory Quick Links */}
+                            <div className="rounded-xl border border-gold/15 bg-white p-2.5 space-y-2">
+                              {(['jewellery', 'clothing', 'footwear', 'accessories'] as Category[]).map((catKey) => (
+                                <div key={catKey}>
+                                  <Link
+                                    href={`/collections/${catKey}`}
+                                    onClick={handleClose}
+                                    className="text-[10px] font-bold uppercase tracking-wider text-burgundy"
+                                  >
+                                    {catKey}
+                                  </Link>
+                                  <div className="mt-1 flex flex-wrap gap-1">
+                                    {subCategoriesByCategory[catKey].map((sub) => (
+                                      <Link
+                                        key={sub.slug}
+                                        href={`/collections/${sub.slug}`}
+                                        onClick={handleClose}
+                                        className="rounded-full border border-gold/25 bg-[#FAF6F0] px-2 py-0.5 text-[10px] font-medium text-charcoal hover:border-burgundy hover:text-burgundy"
+                                      >
+                                        {sub.label}
+                                      </Link>
+                                    ))}
+                                  </div>
                                 </div>
-                                <span className="line-clamp-1 text-[11px] font-medium text-charcoal group-hover:text-burgundy">
-                                  {c.name}
-                                </span>
-                              </Link>
-                            ))}
+                              ))}
+                            </div>
                           </div>
                         </motion.div>
                       )}

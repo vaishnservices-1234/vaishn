@@ -86,9 +86,9 @@ export default function CategoryNavBar() {
     <nav
       aria-label="Category navigation"
       onMouseLeave={() => setHoveredKey(null)}
-      className="hidden md:block relative z-30 border-b border-gold/20 bg-white/95 backdrop-blur-md"
+      className="relative z-30 border-b border-gold/20 bg-white/95 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-12 max-w-[1200px] items-center justify-center gap-8 lg:gap-14 px-6">
+      <div className="no-scrollbar mx-auto flex h-11 md:h-12 max-w-[1200px] items-center justify-start md:justify-center gap-4 sm:gap-6 md:gap-8 lg:gap-14 overflow-x-auto px-3 sm:px-6">
         {navCategories.map((item) => {
           const Icon = item.icon;
           const isActive = hoveredKey === item.key;
@@ -123,7 +123,7 @@ export default function CategoryNavBar() {
         })}
       </div>
 
-      {/* Hover Dropdown Panel */}
+      {/* Hover Dropdown Panel (Desktop) */}
       <AnimatePresence>
         {activeItem && activeMeta && (
           <motion.div
@@ -131,7 +131,7 @@ export default function CategoryNavBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16 }}
-            className="absolute inset-x-0 top-full z-40 border-b border-gold/30 bg-[#FAF6F0] shadow-xl"
+            className="hidden md:block absolute inset-x-0 top-full z-40 border-b border-gold/30 bg-[#FAF6F0] shadow-xl"
           >
             <div className="mx-auto grid max-w-[1320px] grid-cols-12 gap-8 px-8 py-6">
               {/* Left: Category Details & Subcategories */}
