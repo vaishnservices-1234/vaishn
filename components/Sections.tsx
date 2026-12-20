@@ -35,7 +35,7 @@ const benefits = [
 
 export function Benefits() {
   return (
-    <section className="border-b border-gold/20 bg-white">
+    <section className="hidden md:block border-b border-gold/20 bg-white">
       <div className="container-x grid grid-cols-2 gap-y-6 py-7 md:grid-cols-4">
         {benefits.map(([Icon, t, d], i) => (
           <motion.div
@@ -51,6 +51,118 @@ export function Benefits() {
               <p className="text-[13px] font-bold text-burgundy md:text-sm">{t}</p>
               <p className="hidden text-xs text-charcoal/60 sm:block">{d}</p>
             </div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const showcaseCategories: {
+  slug: string;
+  label: string;
+  sub: string;
+  art: [string, Style, Tone];
+  image?: string;
+}[] = [
+  { slug: 'jewellery', label: 'Jewellery', sub: 'Earrings, Rings & More', art: ['earrings', 'kundan', 'gold'], image: '/Necklace.jpg' },
+  { slug: 'clothing', label: 'Clothing', sub: 'Tops, Kurtis & Ethnic', art: ['clothing', 'minimal', 'rose'] },
+  { slug: 'footwear', label: 'Footwear', sub: 'Heels, Sneakers & Flats', art: ['footwear', 'gold-plated', 'gold'] },
+  { slug: 'daily-essentials', label: 'Daily Essentials', sub: 'Everyday Picks', art: ['daily-essentials', 'minimal', 'gold'] },
+  { slug: 'accessories', label: 'Accessories', sub: 'Watches, Shades & Belts', art: ['watches', 'gold-plated', 'gold'], image: '/bracelet.jpg' },
+];
+
+const quickSubChips: [string, string][] = [
+  ['Earrings', '/collections/earrings'],
+  ['Necklaces', '/collections/necklaces'],
+  ['Tops', '/collections/tops'],
+  ['Kurtis', '/collections/kurtis'],
+  ['Sneakers', '/collections/sneakers'],
+  ['Heels', '/collections/heels'],
+  ['Watches', '/collections/watches'],
+  ['Sunglasses', '/collections/sunglasses'],
+];
+
+export function CategoryShowcase() {
+  return (
+    <section className="container-x pt-8 pb-2 sm:pt-12 md:pt-16">
+      <div className="mb-5 flex items-end justify-between gap-4 md:mb-8">
+        <div>
+          <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">
+            Curated For You
+          </p>
+          <h2 className="section-title mt-0.5">Shop by Category</h2>
+        </div>
+        <Link
+          href="/collections/all-jewellery"
+          className="group flex shrink-0 items-center gap-1 border-b border-burgundy pb-0.5 text-xs sm:text-sm font-semibold text-burgundy"
+        >
+          View All <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+        </Link>
+      </div>
+
+      {/* 5 Main Categories — visible at a glance on mobile & desktop with spring animations */}
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-5">
+        {showcaseCategories.map((c, i) => (
+          <motion.div
+            key={c.slug}
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: '-20px' }}
+            transition={{ type: 'spring', stiffness: 260, damping: 20, delay: i * 0.06 }}
+            whileTap={{ scale: 0.94 }}
+          >
+            <Link
+              href={`/collections/${c.slug}`}
+              className="group flex flex-col items-center text-center"
+            >
+              <div className="relative h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32 rounded-full p-[3px] bg-gradient-to-tr from-gold-dark via-gold-light to-burgundy shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:shadow-xl">
+                <div className="h-full w-full overflow-hidden rounded-full bg-[#FAF6F0] p-1">
+                  <div className="h-full w-full overflow-hidden rounded-full bg-ivory-deep">
+                    {c.image ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={c.image}
+                        alt={c.label}
+                        className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="h-full w-full transition duration-700 group-hover:scale-110">
+                        <ProductArt category={c.art[0]} style={c.art[1]} tone={c.art[2]} view={2} bare />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <span className="mt-2.5 font-display text-sm sm:text-base md:text-lg font-semibold text-burgundy leading-tight group-hover:text-gold-dark transition-colors">
+                {c.label}
+              </span>
+              <span className="hidden sm:block mt-0.5 text-[11px] text-charcoal/60">
+                {c.sub}
+              </span>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Quick Subcategory Pills */}
+      <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+        {quickSubChips.map(([label, href], i) => (
+          <motion.div
+            key={href}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15 + i * 0.03 }}
+            whileTap={{ scale: 0.94 }}
+            className="shrink-0"
+          >
+            <Link
+              href={href}
+              className="inline-flex items-center rounded-full border border-gold/35 bg-white px-3.5 py-1.5 text-xs font-medium text-charcoal shadow-sm transition hover:border-burgundy hover:bg-burgundy hover:text-white"
+            >
+              {label}
+            </Link>
           </motion.div>
         ))}
       </div>
