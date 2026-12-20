@@ -86,7 +86,7 @@ export default function CategoryNavBar() {
     <nav
       aria-label="Category navigation"
       onMouseLeave={() => setHoveredKey(null)}
-      className="relative z-30 border-b border-gold/20 bg-white/95 backdrop-blur-md"
+      className="hidden md:block relative z-30 border-b border-gold/20 bg-white/95 backdrop-blur-md"
     >
       <div className="no-scrollbar mx-auto flex h-11 md:h-12 max-w-[1200px] items-center justify-start md:justify-center gap-4 sm:gap-6 md:gap-8 lg:gap-14 overflow-x-auto px-3 sm:px-6">
         {navCategories.map((item) => {

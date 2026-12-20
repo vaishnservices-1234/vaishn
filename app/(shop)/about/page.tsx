@@ -1,12 +1,39 @@
 import Link from 'next/link';
-import { ShieldCheck, Heart, Sparkles, Truck, CheckCircle2, Award, ArrowRight } from 'lucide-react';
+import { Sparkles, Gem, Shirt, Footprints, Heart, ShieldCheck, ArrowRight, Award } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Us | VAISHN - Skin-Friendly Artificial Jewellery',
+  title: 'About VAISHN — Everything She Loves',
   description:
-    'Established in November 2026 by Aryan Pandey, Vaishn is an initiative rooted in care and trust, providing skin-friendly, hypoallergenic artificial jewellery under Vaishn Fashion LLP.',
+    "VAISHN is a women's lifestyle retail brand established in February 2027, operating under VAISHN Fashion LLP. Best Quality. Affordable Prices. Everyday Style.",
 };
+
+const categories = [
+  {
+    title: 'Jewellery',
+    desc: 'Elegant designs and timeless accessories for every occasion.',
+    href: '/collections/jewellery',
+    icon: Gem,
+  },
+  {
+    title: 'Clothing',
+    desc: 'Trend-driven styles that blend comfort, confidence and individuality.',
+    href: '/collections/clothing',
+    icon: Shirt,
+  },
+  {
+    title: 'Footwear',
+    desc: 'Stylish and comfortable footwear for everyday life and special moments.',
+    href: '/collections/footwear',
+    icon: Footprints,
+  },
+  {
+    title: 'Lifestyle',
+    desc: "Carefully selected essentials that complement modern women's lifestyles.",
+    href: '/collections/daily-essentials',
+    icon: Sparkles,
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -25,22 +52,22 @@ export default function AboutPage() {
         <div className="text-center mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-burgundy shadow-sm">
             <Sparkles size={14} className="text-gold" />
-            Brand Story & Heritage
+            About VAISHN
           </div>
 
           <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-burgundy sm:text-5xl md:text-6xl">
-            About VAISHN
+            VAISHN – Everything She Loves.
           </h1>
           <p className="mt-2 font-serif text-lg italic text-gold-dark">
-            Shine In Your Own Way • Vaishn Fashion LLP
+            Best Quality. Affordable Prices. Everyday Style.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-medium text-charcoal shadow-sm border border-gold/20">
-              <Heart size={14} className="text-burgundy" /> Rooted in Care & Trust
+              <Heart size={14} className="text-burgundy" /> Women&apos;s Lifestyle Retail
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-medium text-charcoal shadow-sm border border-gold/20">
-              <Award size={14} className="text-gold" /> Vaishn Fashion LLP
+              <Award size={14} className="text-gold" /> VAISHN Fashion LLP
             </span>
           </div>
         </div>
@@ -50,132 +77,101 @@ export default function AboutPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/background image.jpg"
-            alt="VAISHN Jewellery Collection"
+            alt="VAISHN Collection"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-burgundy-dark/85 via-burgundy-dark/20 to-transparent flex items-end p-6 md:p-10">
+          <div className="absolute inset-0 bg-gradient-to-t from-burgundy-dark/85 via-burgundy-dark/25 to-transparent flex items-end p-6 md:p-10">
             <div className="text-white max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-light">
-                Our Founder&apos;s Vision
+                Our Vision
               </p>
               <p className="font-display text-2xl md:text-3xl font-semibold mt-1">
-                Beauty should never come at the cost of your skin&apos;s health.
+                High-quality fashion and lifestyle products accessible at affordable prices.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Story Section */}
-        <div className="grid gap-10 md:grid-cols-12 mb-14">
+        {/* Story & Vision */}
+        <div className="grid gap-8 md:grid-cols-12 mb-14">
           <div className="md:col-span-7 space-y-6">
-            <div className="rounded-3xl border border-gold/20 bg-white p-7 md:p-9 shadow-sm">
-              <h2 className="font-display text-2xl md:text-3xl font-semibold text-burgundy mb-4">
-                The Inception of VAISHN
+            <div className="rounded-3xl border border-gold/20 bg-white p-7 md:p-9 shadow-sm space-y-4">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold text-burgundy">
+                Who We Are
               </h2>
-              <p className="text-sm md:text-base leading-relaxed text-charcoal/80 mb-4">
-                Established in <strong>November 2026</strong> by <strong>Aryan Pandey</strong>, &apos;Vaishn&apos; is not just a jewelry brand; it is an initiative rooted in care and trust. Operating as an artificial jewellery and retail brand under <strong>Vaishn Fashion LLP</strong> (vaishn.in), our venture is registered as a One Person Company (OPC) / Limited Liability Partnership based in Uttar Pradesh.
+              <p className="text-sm md:text-base leading-relaxed text-charcoal/80">
+                VAISHN is a women&apos;s lifestyle retail brand established in <strong>February 2027</strong>, operating under <strong>VAISHN Fashion LLP</strong>.
               </p>
               <p className="text-sm md:text-base leading-relaxed text-charcoal/80">
-                In today&apos;s world, we all love wearing trendy and beautiful artificial jewelry to keep up with the latest fashion. However, our founder, Aryan, recognized a significant and widespread issue—the low-quality jewelry available in the market often leads to skin infections, rashes, allergies, and other serious skin problems for customers. He firmly believed that the price of fashion and beauty should never come at the cost of our skin&apos;s health.
+                Our vision is simple: to make high-quality fashion and lifestyle products accessible at affordable prices. We believe every woman deserves products that combine quality, style, comfort and value without compromising on her choices.
               </p>
-            </div>
-
-            <div className="rounded-3xl border border-gold/20 bg-white p-7 md:p-9 shadow-sm">
-              <div className="flex items-center gap-2.5 text-burgundy mb-3">
-                <ShieldCheck size={22} className="text-gold-dark" />
-                <h3 className="font-display text-2xl font-semibold">Our Mission & Core Promise</h3>
-              </div>
-              <p className="text-sm md:text-base leading-relaxed text-charcoal/80 mb-5">
-                &apos;Vaishn&apos; was founded with the vision of solving this exact problem and providing a safe alternative. Our main objective is to offer you exquisite, stylish, and skin-friendly artificial jewellery at the most affordable prices.
+              <p className="text-sm md:text-base leading-relaxed text-charcoal/80">
+                We focus on delivering thoughtfully selected products, reliable quality and an enjoyable shopping experience at prices that offer real value.
               </p>
-              <div className="rounded-2xl border border-gold/30 bg-[#FAF6F0] p-4 text-sm font-medium text-burgundy flex items-start gap-3">
-                <Sparkles size={18} className="text-gold shrink-0 mt-0.5" />
-                <span>
-                  We ensure that whatever you wear is not only outwardly beautiful but also completely safe and comfortable for your skin.
-                </span>
-              </div>
+              <p className="text-sm md:text-base leading-relaxed text-charcoal/80">
+                Our goal is to become a trusted destination for women&apos;s fashion and lifestyle essentials, making everyday style more accessible.
+              </p>
             </div>
           </div>
 
-          {/* Right Column: Sourcing & Quality */}
+          {/* Right Column: Our Promise */}
           <div className="md:col-span-5 space-y-6">
             <div className="rounded-3xl border border-gold/25 bg-gradient-to-br from-white to-[#F6EFE5] p-7 md:p-8 shadow-sm">
               <span className="inline-block rounded-xl bg-gold/15 p-3 text-gold-dark mb-4">
-                <Award size={26} />
+                <ShieldCheck size={26} />
               </span>
-              <h3 className="font-display text-2xl font-semibold text-burgundy mb-3">
-                Sourcing & Quality Infrastructure
+              <h3 className="font-display text-2xl md:text-3xl font-semibold text-burgundy mb-3">
+                Our Promise
               </h3>
-              <p className="text-xs md:text-sm leading-relaxed text-charcoal/80">
-                Dedicated sourcing connections and reliable manufacturing partnerships have been established to guarantee high-grade hypoallergenic materials, ensuring that every product eliminates the skin irritation issues commonly caused by low-quality fashion jewellery.
+              <p className="font-display text-xl font-semibold text-charcoal">
+                Best Quality. Affordable Prices. Everyday Style.
+              </p>
+              <p className="mt-2 font-serif text-base italic text-gold-dark">
+                VAISHN – Everything She Loves.
               </p>
             </div>
 
-            {/* Product Quality collage */}
             <div className="grid grid-cols-2 gap-3">
               <div className="overflow-hidden rounded-2xl border border-gold/20 shadow-sm aspect-square">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/Earrings.jpg" alt="Hypoallergenic Earrings" className="h-full w-full object-cover hover:scale-105 transition duration-500" />
+                <img src="/Earrings.jpg" alt="VAISHN Jewellery" className="h-full w-full object-cover hover:scale-105 transition duration-500" />
               </div>
               <div className="overflow-hidden rounded-2xl border border-gold/20 shadow-sm aspect-square">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/Necklace.jpg" alt="Safe Alloy Necklace" className="h-full w-full object-cover hover:scale-105 transition duration-500" />
+                <img src="/Necklace.jpg" alt="VAISHN Style" className="h-full w-full object-cover hover:scale-105 transition duration-500" />
               </div>
             </div>
           </div>
         </div>
 
-        {/* 4 Pillars Grid (matching about page part 2.png) */}
+        {/* 4 Lifestyle Categories */}
         <div className="mb-14">
           <div className="text-center mb-8">
             <h2 className="font-display text-3xl font-semibold text-burgundy">
-              The 4 Pillars of VAISHN
+              Four Essential Lifestyle Categories
             </h2>
-            <p className="text-sm text-charcoal/60 mt-1">
-              Engineered with care, delivered with honesty.
+            <p className="text-sm text-charcoal/65 mt-1">
+              At VAISHN, we bring together everything that complements your everyday style.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-gold/25 bg-white p-6 shadow-sm hover:shadow-md transition">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 text-gold-dark mb-4">
-                <ShieldCheck size={20} />
-              </div>
-              <h4 className="font-semibold text-charcoal text-base">100% Skin-Friendly</h4>
-              <p className="mt-2 text-xs leading-relaxed text-charcoal/70">
-                Carefully formulated alloy & polishes that prevent rashes, discoloration, and skin irritation.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-gold/25 bg-white p-6 shadow-sm hover:shadow-md transition">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 text-gold-dark mb-4">
-                <Sparkles size={20} />
-              </div>
-              <h4 className="font-semibold text-charcoal text-base">Affordable Prices</h4>
-              <p className="mt-2 text-xs leading-relaxed text-charcoal/70">
-                High-quality fashion jewellery crafted to be accessible and pocket-friendly for everyone.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-gold/25 bg-white p-6 shadow-sm hover:shadow-md transition">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 text-gold-dark mb-4">
-                <Heart size={20} />
-              </div>
-              <h4 className="font-semibold text-charcoal text-base">Exquisite & Stylish</h4>
-              <p className="mt-2 text-xs leading-relaxed text-charcoal/70">
-                Trendsetting aesthetic designs crafted for modern elegance and timeless Indian charm.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-gold/25 bg-white p-6 shadow-sm hover:shadow-md transition">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 text-gold-dark mb-4">
-                <Truck size={20} />
-              </div>
-              <h4 className="font-semibold text-charcoal text-base">Doorstep Delivery</h4>
-              <p className="mt-2 text-xs leading-relaxed text-charcoal/70">
-                Insured, tamper-proof protective packaging delivered directly across India via Shiprocket.
-              </p>
-            </div>
+            {categories.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className="group rounded-2xl border border-gold/25 bg-white p-6 shadow-sm hover:border-burgundy hover:shadow-md transition"
+                >
+                  <div className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 text-gold-dark mb-4 group-hover:bg-burgundy group-hover:text-white transition">
+                    <Icon size={20} />
+                  </div>
+                  <h3 className="font-display text-xl font-semibold text-burgundy">{item.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-charcoal/75">{item.desc}</p>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
@@ -183,20 +179,20 @@ export default function AboutPage() {
         <div className="rounded-3xl border border-gold/30 bg-burgundy-dark p-8 md:p-12 text-center text-ivory shadow-xl">
           <p className="text-xs uppercase tracking-widest text-gold-light mb-2">Official Registration</p>
           <p className="text-sm text-ivory/80 max-w-lg mx-auto">
-            Registered Entity: <strong className="text-ivory font-semibold">Vaishn Fashion LLP</strong> • Uttar Pradesh, India • vaishn.in
+            Registered Entity: <strong className="text-ivory font-semibold">VAISHN Fashion LLP</strong> • vaishn.in
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/collections/all-jewellery"
               className="btn-gold !px-8 !py-4 text-sm font-semibold tracking-wider uppercase inline-flex items-center gap-2"
             >
-              Explore Skin-Friendly Collection <ArrowRight size={16} />
+              Explore Collection <ArrowRight size={16} />
             </Link>
             <Link
               href="/terms"
               className="rounded-full border border-ivory/30 px-6 py-3.5 text-xs font-medium text-ivory hover:bg-white/10 transition"
             >
-              View Legal & Compliance Terms
+              View Terms &amp; Conditions
             </Link>
           </div>
         </div>
@@ -204,4 +200,3 @@ export default function AboutPage() {
     </div>
   );
 }
-
