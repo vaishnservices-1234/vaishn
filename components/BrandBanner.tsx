@@ -10,11 +10,10 @@ export default function BrandBanner() {
             <div className="grid h-14 w-14 sm:h-16 sm:w-16 shrink-0 place-items-center rounded-2xl border border-gold/40 bg-gradient-to-br from-[#FFFDF9] to-[#F1E5D1] p-2.5 shadow-[0_4px_16px_rgba(184,149,88,0.12)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logo.svg"
+                src="/logo.png"
                 alt="VAISHN Emblem"
                 width={48}
                 height={48}
-                style={{ mixBlendMode: 'multiply' }}
                 className="h-full w-full object-contain"
               />
             </div>

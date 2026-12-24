@@ -26,11 +26,10 @@ export default function Logo({
       <div className="flex items-center gap-1 sm:gap-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo.svg"
+          src="/logo.png"
           alt="VAISHN"
           width={size}
           height={size}
-          style={{ mixBlendMode: 'multiply' }}
           className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 object-contain transition-transform group-hover:scale-105 shrink-0"
         />
         {wordmark && (

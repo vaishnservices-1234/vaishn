@@ -185,11 +185,10 @@ export default function NavDrawer({ isOpen, onClose }: Props) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/logo.svg"
+                    src="/logo.png"
                     alt="VAISHN"
                     width={34}
                     height={34}
-                    style={{ mixBlendMode: 'multiply' }}
                     className="h-8 w-8 object-contain"
                   />
                   <span className="font-brand text-[22px] font-semibold tracking-[0.24em] text-burgundy">
